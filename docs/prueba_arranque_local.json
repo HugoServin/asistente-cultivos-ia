@@ -1,0 +1,50 @@
+{
+  "fecha_utc": "2026-12-02T23:19:48.681937+00:00",
+  "url_base": "http://127.0.0.1:5000",
+  "alcance": "Disponibilidad, autenticación y conversación básica; no evalúa clasificación visual ni interfaz.",
+  "correcto": true,
+  "pruebas": [
+    {
+      "prueba": "Modelos disponibles",
+      "http_esperado": 200,
+      "http_obtenido": 200,
+      "correcto": true,
+      "latencia_cliente_ms": 2.62
+    },
+    {
+      "prueba": "Rechazo sin clave",
+      "http_esperado": 401,
+      "http_obtenido": 401,
+      "correcto": true,
+      "latencia_cliente_ms": 1.02
+    },
+    {
+      "prueba": "Creación de sesión",
+      "http_esperado": 201,
+      "http_obtenido": 201,
+      "correcto": true,
+      "latencia_cliente_ms": 0.97
+    },
+    {
+      "prueba": "Consulta de estado",
+      "http_esperado": 200,
+      "http_obtenido": 200,
+      "correcto": true,
+      "latencia_cliente_ms": 0.79
+    },
+    {
+      "prueba": "Respuesta del chatbot",
+      "http_esperado": 200,
+      "http_obtenido": 200,
+      "correcto": true,
+      "latencia_cliente_ms": 1.26
+    },
+    {
+      "prueba": "Rechazo de mensaje vacío",
+      "http_esperado": 400,
+      "http_obtenido": 400,
+      "correcto": true,
+      "latencia_cliente_ms": 0.83
+    }
+  ]
+}

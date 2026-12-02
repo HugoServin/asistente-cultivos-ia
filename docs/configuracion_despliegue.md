@@ -22,10 +22,18 @@ python scripts/preparar_modelo.py /ruta/modelo_visual.zip
 El instalador comprueba el hash del modelo, lee solo los dos archivos previstos y rechaza otro modelo. Definir una clave aleatoria en `API_KEY`; conservarla fuera del repositorio. Iniciar un solo proceso:
 
 ```bash
-gunicorn --workers 1 --threads 4 --timeout 120 --bind 127.0.0.1:5000 wsgi:app
+python scripts/iniciar_api.py
 ```
 
-Antes de exponerlo, `/health` debe devolver `modelos_listos: true`.
+El lanzador verifica Python 3.12, dependencias, clave y hash del modelo; después ejecuta Gunicorn con un proceso y cuatro hilos en `127.0.0.1:5000`. Antes de exponerlo, `/health` debe devolver `modelos_listos: true`. La carga de los modelos puede tardar varios segundos.
+
+Desde una segunda terminal, con la misma `API_KEY`, comprobar la API:
+
+```bash
+python scripts/verificar_servicio.py http://127.0.0.1:5000 --salida docs/prueba_arranque_local.json
+```
+
+El verificador comprueba disponibilidad, rechazo sin clave, creación de sesión, consulta de estado, respuesta de ayuda y rechazo de texto vacío. Guarda códigos HTTP y latencias observadas desde el cliente. No guarda claves ni identificadores de sesión. Cada ejecución crea una sesión de prueba; no ejecutarlo continuamente porque esta versión limita las sesiones a 100 por proceso. Estas seis comprobaciones no sustituyen la evaluación del modelo visual ni las pruebas de la interfaz.
 
 ## Cloudflare Tunnel
 
@@ -36,6 +44,14 @@ cloudflared tunnel --url http://127.0.0.1:5000
 ```
 
 Copiar la URL HTTPS que muestre el comando a `API_URL` de Streamlit. El túnel y Flask deben permanecer activos. El túnel temporal puede cambiar de dirección al reiniciarlo y no ofrece disponibilidad permanente. Para una URL estable se necesita un origen persistente y un túnel configurado.
+
+Repetir la comprobación con la URL real del túnel, sustituyendo el marcador:
+
+```bash
+python scripts/verificar_servicio.py https://DIRECCION-REAL.trycloudflare.com --salida docs/prueba_api_publica.json
+```
+
+El verificador rechaza redirecciones para evitar reenviar la clave a otro destino. No se debe publicar un archivo de resultados públicos hasta haber ejecutado realmente esa prueba.
 
 ## Condiciones para declarar el despliegue completado
 
@@ -53,7 +69,29 @@ Abrir únicamente la portada de Streamlit no demuestra integración funcional. N
 
 Colab sirvió para entrenamiento y experimentación. Su ejecución temporal no garantiza que una API siga disponible para la evaluación y sus restricciones deben revisarse antes de utilizarlo como servidor web. La elección de un entorno persistente para Flask sigue pendiente. No se ha contratado ningún servicio ni comprometido gasto.
 
+### Procedimiento preparado para una demostración en Codespaces
+
+1. Revisar el consumo incluido y el presupuesto de la cuenta antes de crear un entorno de dos núcleos sobre `main`. La creación sigue pendiente; estas instrucciones no son una evidencia de despliegue.
+2. En su terminal, comprobar que se utiliza Python 3.12. Crear un entorno virtual e instalar las dependencias:
+
+   ```bash
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements-api.txt
+   ```
+
+3. Cargar el ZIP visual propio del Avance 2 en el entorno, fuera del repositorio, e instalarlo con `scripts/preparar_modelo.py`.
+4. Generar una clave aleatoria, definirla en `API_KEY` y conservarla fuera del repositorio. Configurar esa misma clave en Secrets de Streamlit. No incluirla en capturas, video, historial compartido ni documento.
+5. Arrancar Flask con el lanzador y verificarlo desde una segunda terminal. Instalar `cloudflared` desde la distribución oficial y ejecutar el comando del apartado anterior en otra terminal.
+6. Configurar `API_URL` con la dirección real del túnel y desplegar Streamlit. Realizar los escenarios completos de aceptación desde la URL pública.
+7. Al terminar las pruebas, detener el Codespace para conservar los recursos incluidos. Reiniciarlo exige volver a iniciar los procesos; si cambia la URL del túnel, actualizar `API_URL`. Las sesiones activas se pierden al reiniciar Flask; descargar los registros antes.
+
+Codespaces es un entorno temporal de desarrollo. La documentación de GitHub indica un tiempo de inactividad predeterminado de 30 minutos y una duración máxima de 12 horas por ejecución. Esta opción sirve para una demostración acompañada y requiere planificar su disponibilidad durante la evaluación. Para acceso continuo se necesita migrar el origen a un alojamiento persistente; el frontend de Streamlit por sí solo no resuelve esa dependencia.
+
 Fuentes técnicas:
 - https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy
 - https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
 - https://research.google.com/colaboratory/faq.html
+- https://developers.cloudflare.com/tunnel/downloads/
+- https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage
+- https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace

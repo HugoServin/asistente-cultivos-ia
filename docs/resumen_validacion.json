@@ -1,0 +1,23 @@
+{
+  "estado": "validacion_local_inicial",
+  "pruebas_api": 16,
+  "smoke_streamlit": 1,
+  "regresion_original": 21,
+  "regresion_sistematica": 30,
+  "regresion_rangos": 30,
+  "modelo_visual_real": "carga, inferencia, confirmacion y exportacion aprobadas",
+  "limitaciones": [
+    "Pruebas API con visual simulado salvo recorrido real separado",
+    "Interfaz validada con AppTest; no se ha hecho revisión manual en navegador",
+    "Sin despliegue ni URL pública",
+    "No constituye evaluación externa de clasificación ni de usabilidad"
+  ],
+  "python": "3.12.16",
+  "paquetes": {
+    "Flask": "3.1.3",
+    "streamlit": "1.68.0",
+    "tensorflow": "2.21.0",
+    "scikit-learn": "1.8.0",
+    "nltk": "3.10.4"
+  }
+}

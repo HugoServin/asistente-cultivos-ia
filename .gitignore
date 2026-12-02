@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+datos_web/
+.streamlit/secrets.toml
+.env
+models/*.keras
+*.log

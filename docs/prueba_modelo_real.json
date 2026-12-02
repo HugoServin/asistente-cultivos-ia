@@ -1,0 +1,39 @@
+{
+  "carga_modelos_s": 4.518377955999995,
+  "imagen": "demo_fuente_0.jpg",
+  "inferencia_api_s": 0.3313621240001794,
+  "respuesta": {
+    "estado": {
+      "captura": "inicio",
+      "cerrado": false,
+      "confirmacion_intencion": false,
+      "confirmacion_visual": true,
+      "esperando_imagen": false,
+      "muestra": "M0001"
+    },
+    "prediccion": {
+      "categoria": "Tizón temprano",
+      "ciclo": "1",
+      "clase": "Tomato___Early_blight",
+      "especie": "jitomate",
+      "fecha_clasificacion": "2026-12-02T00:34:16.782819-06:00",
+      "fecha_muestreo": "2026-12-01",
+      "id": "ec86ec5a-7734-490a-9fd7-f20e708d68c5",
+      "imagen_sha256": "ff18c022185288b9328fb85dcf572556e4aaf771d108591dc933745579ecb09d",
+      "modelo_sha256": "6cc600d308165321f50cd98e8c96190521e6c5dae28dec646afc242e1e881f73",
+      "muestra": "M-01",
+      "muestra_id": "bad5d694-d34d-4c2d-9e91-78a924bc6a1f",
+      "origen": "prediccion_modelo_no_diagnostico",
+      "probabilidades": {
+        "Hoja sana": 1.1104232726211194e-05,
+        "Tizón tardío": 0.10948246717453003,
+        "Tizón temprano": 0.8905064463615417
+      },
+      "puntuacion_softmax": 0.8905064463615417,
+      "tratamiento": "control",
+      "unidad_experimental": "maceta demo"
+    },
+    "respuesta": "Categoría predicha: Tizón temprano. Puntuación softmax: 89.1% (no es certeza diagnóstica). Muestra: M-01, unidad maceta demo. El modelo solo distingue tres categorías de hojas de jitomate. ¿Asociar esta predicción? Sí/no."
+  },
+  "alcance": "Prueba funcional con modelo real. No es nueva evaluación de accuracy."
+}

@@ -1,0 +1,2552 @@
+[
+  {
+    "caso": "P01",
+    "nombre": "Fecha futura"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "09/11/2026",
+    "respuesta": "No se permiten fechas futuras.",
+    "estado": "fecha"
+  },
+  {
+    "caso": "P02",
+    "nombre": "Fecha inexistente"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "31/02/2026",
+    "respuesta": "Fecha inválida. Usa DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "caso": "P03",
+    "nombre": "Fecha actual manual"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "08/11/2026",
+    "respuesta": "Esa fecha es hoy. Escribe hoy para asignarla automáticamente.",
+    "estado": "fecha"
+  },
+  {
+    "caso": "P04",
+    "nombre": "Fecha automática"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "hoy",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "caso": "P05",
+    "nombre": "Resultado Texto"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "dos",
+    "respuesta": "Ingresa un número no negativo, sin unidad ni separador de miles.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P06",
+    "nombre": "Resultado Negativo"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "-1",
+    "respuesta": "Ingresa un número no negativo, sin unidad ni separador de miles.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P07",
+    "nombre": "Resultado No finito"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "NaN",
+    "respuesta": "Ingresa un número no negativo, sin unidad ni separador de miles.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P08",
+    "nombre": "Resultado Unidad junto al número"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2 mg/mL",
+    "respuesta": "Ingresa un número no negativo, sin unidad ni separador de miles.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P09",
+    "nombre": "Coma decimal"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2,5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "caso": "P10",
+    "nombre": "Unidad incompatible"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "cm",
+    "respuesta": "Unidad no válida. Opciones: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "caso": "P11",
+    "nombre": "Cantidad inválida"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "0",
+    "respuesta": "El número de mediciones debe ser un entero mayor que cero.",
+    "estado": "cantidad"
+  },
+  {
+    "caso": "P12",
+    "nombre": "Identificación incompleta"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "guardar datos",
+    "respuesta": "Completa los datos de identificación solicitados antes de cerrar la captura.",
+    "estado": "fecha"
+  },
+  {
+    "caso": "P13",
+    "nombre": "Guardado incompleto"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "terminé",
+    "respuesta": "Análisis incompleto: proteína. Capturadas: 1; faltan: 2. También puede faltar contexto o fecha del análisis. Escribe continuar para retomarlo o pendiente para conservar lo capturado y pasar al cierre.",
+    "estado": "confirmar_parcial"
+  },
+  {
+    "entrada": "pendiente",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | pendiente de resultado | — | — |\n| proteína | 2 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |\n| proteína | 3 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\nFecha de análisis pendiente: proteína. La trazabilidad temporal de esos análisis está incompleta.\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 16f97f7a-aaf3-4948-8093-a49516f606a9. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | pendiente de resultado | — | — |\n| proteína | 2 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |\n| proteína | 3 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\nFecha de análisis pendiente: proteína. La trazabilidad temporal de esos análisis está incompleta.",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P14",
+    "nombre": "Interrupción del proceso"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "recuperar captura",
+    "respuesta": "Captura recuperada en el estado valor. Continúa con la respuesta pendiente o escribe resumen.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P15",
+    "nombre": "Conflicto de recuperación"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: d24321a9-a6f2-48a0-a6b1-b9ad0003a868. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | d24321a9-a6f2-48a0-a6b1-b9ad0003a868\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Ingresa la medición 1 de 2 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "9",
+    "respuesta": "Ingresa la medición 2 de 2 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "recuperar captura",
+    "respuesta": "El respaldo de registros cambió. No se recuperó el borrador para evitar conflictos.",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P16",
+    "nombre": "Evaluación anterior"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: de6bb4ad-1088-4fc1-bd09-d5f36f4fbaaa. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | de6bb4ad-1088-4fc1-bd09-d5f36f4fbaaa\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "caso": "P17",
+    "nombre": "Corrección individual"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 67dcd6fe-7c4e-4697-a21b-21701dc62833. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | 67dcd6fe-7c4e-4697-a21b-21701dc62833\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "corregir medicion",
+    "respuesta": "¿De qué parámetro deseas corregir una medición?",
+    "estado": "corregir_parametro"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Número de medición técnica que deseas corregir (1 a 3):",
+    "estado": "corregir_indice"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Nuevo resultado numérico en mg/mL:",
+    "estado": "corregir_valor_individual"
+  },
+  {
+    "entrada": "2.9",
+    "respuesta": "Motivo de la corrección (obligatorio):",
+    "estado": "corregir_motivo"
+  },
+  {
+    "entrada": "Error de transcripción",
+    "respuesta": "¿Aplicar la corrección a la medición 2 de proteína? Sí/no.",
+    "estado": "confirmar_correccion"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Medición corregida en el borrador. Las demás se conservaron. Revisa y guarda para confirmar el registro. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "guardar datos",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.9 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 67dcd6fe-7c4e-4697-a21b-21701dc62833. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.9 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P18",
+    "nombre": "Índice inexistente"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 27aca39b-de8e-40d9-9679-c59a210bde53. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | 27aca39b-de8e-40d9-9679-c59a210bde53\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "corregir medicion",
+    "respuesta": "¿De qué parámetro deseas corregir una medición?",
+    "estado": "corregir_parametro"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Número de medición técnica que deseas corregir (1 a 3):",
+    "estado": "corregir_indice"
+  },
+  {
+    "entrada": "4",
+    "respuesta": "Índice de medición inválido. Selecciona una posición existente.",
+    "estado": "corregir_indice"
+  },
+  {
+    "caso": "P19",
+    "nombre": "Motivo obligatorio"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: a37d3377-8ec0-4184-b3dd-9d90c7bc5131. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | a37d3377-8ec0-4184-b3dd-9d90c7bc5131\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "corregir medicion",
+    "respuesta": "¿De qué parámetro deseas corregir una medición?",
+    "estado": "corregir_parametro"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Número de medición técnica que deseas corregir (1 a 3):",
+    "estado": "corregir_indice"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Nuevo resultado numérico en mg/mL:",
+    "estado": "corregir_valor_individual"
+  },
+  {
+    "entrada": "2.9",
+    "respuesta": "Motivo de la corrección (obligatorio):",
+    "estado": "corregir_motivo"
+  },
+  {
+    "entrada": "",
+    "respuesta": "El motivo es obligatorio.",
+    "estado": "corregir_motivo"
+  },
+  {
+    "caso": "P20",
+    "nombre": "Corrección descartada"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 9a4ad416-028a-41c5-a2dc-8a7dd6257ad7. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | 9a4ad416-028a-41c5-a2dc-8a7dd6257ad7\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "corregir medicion",
+    "respuesta": "¿De qué parámetro deseas corregir una medición?",
+    "estado": "corregir_parametro"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Número de medición técnica que deseas corregir (1 a 3):",
+    "estado": "corregir_indice"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Nuevo resultado numérico en mg/mL:",
+    "estado": "corregir_valor_individual"
+  },
+  {
+    "entrada": "9",
+    "respuesta": "Motivo de la corrección (obligatorio):",
+    "estado": "corregir_motivo"
+  },
+  {
+    "entrada": "Prueba",
+    "respuesta": "¿Aplicar la corrección a la medición 2 de proteína? Sí/no.",
+    "estado": "confirmar_correccion"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "Corrección descartada. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "caso": "P21",
+    "nombre": "Fecha de análisis faltante"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "sin dato",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | — |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\nFecha de análisis pendiente: proteína. La trazabilidad temporal de esos análisis está incompleta.\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 2ee72955-38f3-45d9-940b-b5355f9004ca. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | — |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\nFecha de análisis pendiente: proteína. La trazabilidad temporal de esos análisis está incompleta.",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P22",
+    "nombre": "Completar fecha del análisis"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "sin dato",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | — |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\nFecha de análisis pendiente: proteína. La trazabilidad temporal de esos análisis está incompleta.\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: a211685d-706c-4f64-a23e-af28573e67e2. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | — |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | — |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\nFecha de análisis pendiente: proteína. La trazabilidad temporal de esos análisis está incompleta.",
+    "estado": "inicio"
+  },
+  {
+    "entrada": "buscar",
+    "respuesta": "Fecha del muestreo que buscas (DD/MM/AAAA):",
+    "estado": "buscar_fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Identificador de la unidad experimental:",
+    "estado": "buscar_unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "1. Arthrospira maxima | ciclo 2 | muestra M-01 | a211685d-706c-4f64-a23e-af28573e67e2\nSelecciona el número de evaluación:",
+    "estado": "seleccionar_registro"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "fecha analisis",
+    "respuesta": "¿De qué parámetro deseas completar o corregir la fecha de análisis?",
+    "estado": "fecha_analisis_parametro"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Fecha de análisis (DD/MM/AAAA o hoy):",
+    "estado": "fecha_analisis_valor"
+  },
+  {
+    "entrada": "03/11/2026",
+    "respuesta": "Fecha actualizada en el borrador. Revisa y guarda. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "guardar datos",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-03 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-03 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-03 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: a211685d-706c-4f64-a23e-af28573e67e2. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-03 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-03 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-03 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P23",
+    "nombre": "Trazabilidad"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 2355e9f4-46b5-4319-a698-d78ed0ac5ced. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P24",
+    "nombre": "Máximo de protocolo"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Ingresa la medición 1 de 1 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "4",
+    "respuesta": "Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. El protocolo bloquea esta entrada.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P25",
+    "nombre": "Mínimo de protocolo"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Ingresa la medición 1 de 1 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "0.5",
+    "respuesta": "Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. El protocolo bloquea esta entrada.",
+    "estado": "valor"
+  },
+  {
+    "caso": "P26",
+    "nombre": "Límites inclusivos"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Ingresa la medición 1 de 2 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Ingresa la medición 2 de 2 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "caso": "P27",
+    "nombre": "Alerta revisable"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Ingresa la medición 1 de 1 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "4",
+    "respuesta": "Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. Escribe confirmar (o conservar) si ya verificaste el dato, o escribe directamente un nuevo valor. También puedes escribir corregir. El valor aún no se registra ni avanza el contador.",
+    "estado": "confirmar_rango"
+  },
+  {
+    "entrada": "conservar",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 1 | 4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 54e58622-9729-440e-9dea-f4d78169bfde. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 1 | 4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  },
+  {
+    "caso": "P28",
+    "nombre": "Sin máximo inventado"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "1",
+    "respuesta": "Ingresa la medición 1 de 1 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "400",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "caso": "P29",
+    "nombre": "Unidad del protocolo"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "g/L",
+    "respuesta": "Unidad incompatible con el protocolo seleccionado. Usa mg/mL.",
+    "estado": "unidad_medicion"
+  },
+  {
+    "caso": "P30",
+    "nombre": "Excel trazable"
+  },
+  {
+    "entrada": "nuevo",
+    "respuesta": "¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.",
+    "estado": "fecha"
+  },
+  {
+    "entrada": "01/11/2026",
+    "respuesta": "Tipo: microalgal o vegetal.",
+    "estado": "tipo"
+  },
+  {
+    "entrada": "microalgal",
+    "respuesta": "Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?",
+    "estado": "especie"
+  },
+  {
+    "entrada": "A. maxima",
+    "respuesta": "Identificador de unidad experimental (ejemplo FBR-01 o M-01):",
+    "estado": "unidad"
+  },
+  {
+    "entrada": "FBR-01",
+    "respuesta": "Ciclo del cultivo o ensayo (entero mayor que cero):",
+    "estado": "ciclo"
+  },
+  {
+    "entrada": "2",
+    "respuesta": "Tratamiento de este ciclo:",
+    "estado": "tratamiento"
+  },
+  {
+    "entrada": "control",
+    "respuesta": "Identificador de muestra (ejemplo M-01):",
+    "estado": "muestreo"
+  },
+  {
+    "entrada": "M-01",
+    "respuesta": "Responsable de la captura:",
+    "estado": "responsable"
+  },
+  {
+    "entrada": "Hugo",
+    "respuesta": "Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.",
+    "estado": "menu"
+  },
+  {
+    "entrada": "proteína",
+    "respuesta": "Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.",
+    "estado": "estado_medicion"
+  },
+  {
+    "entrada": "resultado",
+    "respuesta": "Unidad: µg/mL, mg/mL, %, mg/L, g/L",
+    "estado": "unidad_medicion"
+  },
+  {
+    "entrada": "mg/mL",
+    "respuesta": "¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.",
+    "estado": "cantidad"
+  },
+  {
+    "entrada": "3",
+    "respuesta": "Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.5",
+    "respuesta": "Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.6",
+    "respuesta": "Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):",
+    "estado": "valor"
+  },
+  {
+    "entrada": "2.4",
+    "respuesta": "Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.",
+    "estado": "contexto"
+  },
+  {
+    "entrada": "por mL de cultivo",
+    "respuesta": "Fecha del análisis: DD/MM/AAAA, hoy o sin dato.",
+    "estado": "analisis"
+  },
+  {
+    "entrada": "02/11/2026",
+    "respuesta": "Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.",
+    "estado": "otro_parametro"
+  },
+  {
+    "entrada": "no",
+    "respuesta": "**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n\n¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.",
+    "estado": "confirmar_guardado"
+  },
+  {
+    "entrada": "sí",
+    "respuesta": "Registro guardado: 81564dca-0571-439a-8ed5-4e76f222d1ee. Excel generado para descargar. Descarga el respaldo al terminar la sesión.\n\n**Fecha de muestreo:** 2026-11-01\n\n**Especie:** Arthrospira maxima\n\n**Unidad:** FBR-01\n\n**Ciclo:** 2\n\n**Tratamiento:** control\n\n**Muestra:** M-01\n\n**Responsable:** Hugo\n\n| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |\n|---|---|---:|---|---|---|---|\n| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-11-02 |\n| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |\n| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |",
+    "estado": "inicio"
+  }
+]

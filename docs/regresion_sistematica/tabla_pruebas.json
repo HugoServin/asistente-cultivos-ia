@@ -1,0 +1,242 @@
+[
+  {
+    "Caso": "P01",
+    "Escenario": "Fecha futura",
+    "Entrada": "09/11/2026",
+    "Resultado esperado": "Rechaza la entrada y mantiene la solicitud de fecha.",
+    "Resultado obtenido": "No se permiten fechas futuras.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P02",
+    "Escenario": "Fecha inexistente",
+    "Entrada": "31/02/2026",
+    "Resultado esperado": "Rechaza la entrada y mantiene la solicitud de fecha.",
+    "Resultado obtenido": "Fecha inválida. Usa DD/MM/AAAA.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P03",
+    "Escenario": "Fecha actual manual",
+    "Entrada": "08/11/2026",
+    "Resultado esperado": "Rechaza la entrada y mantiene la solicitud de fecha.",
+    "Resultado obtenido": "Esa fecha es hoy. Escribe hoy para asignarla automáticamente.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P04",
+    "Escenario": "Fecha automática",
+    "Entrada": "nuevo; hoy",
+    "Resultado esperado": "Asigna 2026-11-08 en Ciudad de México.",
+    "Resultado obtenido": "2026-11-08",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P05",
+    "Escenario": "Resultado Texto",
+    "Entrada": "dos",
+    "Resultado esperado": "Rechaza sin avanzar la serie ni incorporar valor.",
+    "Resultado obtenido": "Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P06",
+    "Escenario": "Resultado Negativo",
+    "Entrada": "-1",
+    "Resultado esperado": "Rechaza sin avanzar la serie ni incorporar valor.",
+    "Resultado obtenido": "Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P07",
+    "Escenario": "Resultado No finito",
+    "Entrada": "NaN",
+    "Resultado esperado": "Rechaza sin avanzar la serie ni incorporar valor.",
+    "Resultado obtenido": "Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P08",
+    "Escenario": "Resultado Unidad junto al número",
+    "Entrada": "2 mg/mL",
+    "Resultado esperado": "Rechaza sin avanzar la serie ni incorporar valor.",
+    "Resultado obtenido": "Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P09",
+    "Escenario": "Coma decimal",
+    "Entrada": "2,5",
+    "Resultado esperado": "Acepta 2.5 y continúa con medición 2 de 3.",
+    "Resultado obtenido": "[2.5]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P10",
+    "Escenario": "Unidad incompatible",
+    "Entrada": "proteína; resultado; cm",
+    "Resultado esperado": "Rechaza longitud como unidad de concentración.",
+    "Resultado obtenido": "Unidad no válida. Opciones: µg/mL, mg/mL, %, mg/L, g/L",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P11",
+    "Escenario": "Cantidad inválida",
+    "Entrada": "0 mediciones",
+    "Resultado esperado": "Exige entero positivo.",
+    "Resultado obtenido": "El número de mediciones debe ser un entero mayor que cero.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P12",
+    "Escenario": "Identificación incompleta",
+    "Entrada": "nuevo; guardar datos",
+    "Resultado esperado": "No guarda sin identificación.",
+    "Resultado obtenido": "Completa los datos de identificación solicitados antes de cerrar la captura.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P13",
+    "Escenario": "Guardado incompleto",
+    "Entrada": "3; 2.5; terminé; pendiente; sí",
+    "Resultado esperado": "Conserva un valor y dos posiciones pendientes.",
+    "Resultado obtenido": "Valores=[2.5]; esperadas=3; pendiente de resultado",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P14",
+    "Escenario": "Interrupción del proceso",
+    "Entrada": "Capturar 2.5; reiniciar; recuperar captura",
+    "Resultado esperado": "Recupera el borrador desde la segunda medición.",
+    "Resultado obtenido": "Captura recuperada en el estado valor. Continúa con la respuesta pendiente o escribe resumen.; valores=[2.5]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P15",
+    "Escenario": "Conflicto de recuperación",
+    "Entrada": "Modificar base después del checkpoint; recuperar captura",
+    "Resultado esperado": "Bloquea recuperación sobre base distinta.",
+    "Resultado obtenido": "El respaldo de registros cambió. No se recuperó el borrador para evitar conflictos.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P16",
+    "Escenario": "Evaluación anterior",
+    "Entrada": "buscar; 01/11/2026; FBR-01; 1",
+    "Resultado esperado": "Recupera identidad y serie original.",
+    "Resultado obtenido": "Mismo ID; ciclo 2; muestra M-01; [2.5, 2.6, 2.4]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P17",
+    "Escenario": "Corrección individual",
+    "Entrada": "Medición 2: 2.9; motivo; sí; guardar datos; sí",
+    "Resultado esperado": "Solo cambia segundo valor y conserva IDs e historial.",
+    "Resultado obtenido": "Valores=[2.5, 2.9, 2.4]; IDs conservados=True; motivo=Error de transcripción",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P18",
+    "Escenario": "Índice inexistente",
+    "Entrada": "Medición 4 de una serie de 3",
+    "Resultado esperado": "Rechaza la posición.",
+    "Resultado obtenido": "Índice de medición inválido. Selecciona una posición existente.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P19",
+    "Escenario": "Motivo obligatorio",
+    "Entrada": "Corrección 2; 2.9; motivo vacío",
+    "Resultado esperado": "Solicita motivo antes de aplicar.",
+    "Resultado obtenido": "El motivo es obligatorio.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P20",
+    "Escenario": "Corrección descartada",
+    "Entrada": "Confirmar corrección: no",
+    "Resultado esperado": "Conserva todos los resultados.",
+    "Resultado obtenido": "[2.5, 2.6, 2.4]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P21",
+    "Escenario": "Fecha de análisis faltante",
+    "Entrada": "sin dato; guardar",
+    "Resultado esperado": "Identifica trazabilidad temporal incompleta; no inventa fecha.",
+    "Resultado obtenido": "Fecha vacía, marcada pendiente y advertencia visible.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P22",
+    "Escenario": "Completar fecha del análisis",
+    "Entrada": "fecha analisis; proteína; 03/11/2026; guardar",
+    "Resultado esperado": "Vincula fecha a la misma serie.",
+    "Resultado obtenido": "2026-11-03; informada",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P23",
+    "Escenario": "Trazabilidad",
+    "Entrada": "Exportar serie de tres",
+    "Resultado esperado": "Cada valor tiene ID y vínculo a muestra, ciclo, tratamiento, unidad y fecha.",
+    "Resultado obtenido": "3 IDs únicos; mismo análisis y muestra; FBR-01/ciclo 2/control/02-11-2026.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P24",
+    "Escenario": "Máximo de protocolo",
+    "Entrada": "4 mg/mL; regla sintética [1,3]",
+    "Resultado esperado": "Bloquea según regla configurada.",
+    "Resultado obtenido": "Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. El protocolo bloquea esta entrada.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P25",
+    "Escenario": "Mínimo de protocolo",
+    "Entrada": "0.5 mg/mL; regla sintética [1,3]",
+    "Resultado esperado": "Bloquea según regla configurada.",
+    "Resultado obtenido": "Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. El protocolo bloquea esta entrada.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P26",
+    "Escenario": "Límites inclusivos",
+    "Entrada": "1 y 3; regla sintética [1,3]",
+    "Resultado esperado": "Acepta ambos extremos.",
+    "Resultado obtenido": "[1.0, 3.0]",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P27",
+    "Escenario": "Alerta revisable",
+    "Entrada": "4; conservar; regla sintética de advertencia [1,3]",
+    "Resultado esperado": "Solicita decisión y conserva valor con alerta.",
+    "Resultado obtenido": "Valor 4 conservado con alerta y decisión explícita.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P28",
+    "Escenario": "Sin máximo inventado",
+    "Entrada": "400 sin protocolo",
+    "Resultado esperado": "Valida formato sin inventar límites biológicos.",
+    "Resultado obtenido": "400 aceptado sin máximo configurado; no certifica validez científica.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P29",
+    "Escenario": "Unidad del protocolo",
+    "Entrada": "g/L cuando protocolo requiere mg/mL",
+    "Resultado esperado": "Rechaza unidad sin convertirla implícitamente.",
+    "Resultado obtenido": "Unidad incompatible con el protocolo seleccionado. Usa mg/mL.",
+    "Estado": "APROBADO"
+  },
+  {
+    "Caso": "P30",
+    "Escenario": "Excel trazable",
+    "Entrada": "Guardar y abrir Excel",
+    "Resultado esperado": "Incluye tabla final y vínculos explícitos.",
+    "Resultado obtenido": "Hoja Trazabilidad: IDs, estado de fecha y 10 filas.",
+    "Estado": "APROBADO"
+  }
+]

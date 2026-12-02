@@ -1,0 +1,1572 @@
+
+ESCENARIO: 01 Ayuda, desconocido y especies
+Usuario: hola 
+Asistente: Hola. Escribe nuevo para capturar o buscar para completar una evaluación.
+Usuario: ayuda 
+Asistente: Comandos: nuevo, buscar, pendientes, cultivos, resumen, guardar, cancelar, salir. Para cerrar la captura: terminé, fin de la captura o guardar datos. Durante la captura responde al campo solicitado. En el menú, escribe una variable o corregir datos. Se admiten coma y punto decimal. Sin sensores ni predicciones. También: corregir medicion y recuperar captura. La recuperación requiere conservar los archivos locales o descargarlos.
+Usuario: cultivos 
+Asistente: Configurados: microalgal: Arthrospira maxima; vegetal: Brócoli
+Usuario: comprar coche 
+Asistente: No reconocí la solicitud. Escribe nuevo, buscar, pendientes o ayuda.
+APROBADO: 01 ayuda
+
+ESCENARIO: 02 Serie de tres y retorno a parámetro
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 20/10/2026 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: microalgal 
+Asistente: Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?
+Usuario: A. maxima 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: FBR-01 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 1 
+Asistente: Tratamiento de este ciclo:
+Usuario: control 
+Asistente: Identificador de muestra (ejemplo M-01):
+Usuario: M-01 
+Asistente: Responsable de la captura:
+Usuario: Hugo 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: proteína 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.
+Usuario: 3 
+Asistente: Ingresa la medición 1 de 3 de proteína en mg/mL (solo número):
+Usuario: 2.5 
+Asistente: Ingresa la medición 2 de 3 de proteína en mg/mL (solo número):
+Usuario: 2,6 
+Asistente: Ingresa la medición 3 de 3 de proteína en mg/mL (solo número):
+Usuario: 2.4 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: sí 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+APROBADO: 02 series y otro parámetro
+
+ESCENARIO: 03 Segunda variable, no y tabla final
+Usuario: peso seco 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 2 
+Asistente: Ingresa la medición 1 de 2 de peso seco en mg/mL (solo número):
+Usuario: 1.2 
+Asistente: Ingresa la medición 2 de 2 de peso seco en mg/mL (solo número):
+Usuario: 1.4 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+APROBADO: 03 cierre por no y tabla
+
+ESCENARIO: 04 Número de mediciones inválido y texto en resultado
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: lípidos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.
+Usuario: cero 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: 0 
+Asistente: El número de mediciones debe ser un entero mayor que cero.
+Usuario: -1 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: 2.5 
+Asistente: El número de mediciones debe ser un entero mayor que cero.
+Usuario: NaN 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: 2 
+Asistente: Ingresa la medición 1 de 2 de lípidos en mg/mL (solo número):
+Usuario: hola 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: dos 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: 2 mg/mL 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario:  
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: -4 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: NaN 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: quiero guardar algo 
+Asistente: Ingresa un número no negativo, sin unidad ni separador de miles.
+Usuario: 15 
+Asistente: Ingresa la medición 2 de 2 de lípidos en mg/mL (solo número):
+Usuario: 16 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: m/m sobre biomasa seca 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+APROBADO: 04 validación de número y valor
+
+ESCENARIO: 05 Serie parcial y cierre conservando lo capturado
+Usuario: sí 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: carbohidratos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.
+Usuario: 3 
+Asistente: Ingresa la medición 1 de 3 de carbohidratos en mg/mL (solo número):
+Usuario: 4.1 
+Asistente: Ingresa la medición 2 de 3 de carbohidratos en mg/mL (solo número):
+Usuario: terminé 
+Asistente: Análisis incompleto: carbohidratos. Capturadas: 1; faltan: 2. También puede faltar contexto o fecha del análisis. Escribe continuar para retomarlo o pendiente para conservar lo capturado y pasar al cierre.
+Usuario: pendiente 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | pendiente de resultado | — | — |
+| carbohidratos | 2 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| carbohidratos | 3 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+Fecha de análisis pendiente: carbohidratos. La trazabilidad temporal de esos análisis está incompleta.
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | pendiente de resultado | — | — |
+| carbohidratos | 2 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| carbohidratos | 3 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+Fecha de análisis pendiente: carbohidratos. La trazabilidad temporal de esos análisis está incompleta.
+APROBADO: 05 guardado parcial
+
+ESCENARIO: 06 Reinicio y continuación desde medición dos
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: carbohidratos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: continuar 
+Asistente: Ingresa la medición 2 de 3 de carbohidratos en mg/mL (solo número):
+Usuario: 4.2 
+Asistente: Ingresa la medición 3 de 3 de carbohidratos en mg/mL (solo número):
+Usuario: 4.3 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+APROBADO: 06 reanudación persistente
+
+ESCENARIO: 07 Cierre parcial cancelado vuelve al valor pendiente
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: amonio 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: ug/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 2 
+Asistente: Ingresa la medición 1 de 2 de amonio en µg/mL (solo número):
+Usuario: 1 
+Asistente: Ingresa la medición 2 de 2 de amonio en µg/mL (solo número):
+Usuario: fin de la captura 
+Asistente: Análisis incompleto: amonio. Capturadas: 1; faltan: 1. También puede faltar contexto o fecha del análisis. Escribe continuar para retomarlo o pendiente para conservar lo capturado y pasar al cierre.
+Usuario: continuar 
+Asistente: Ingresa la medición 2 de 2 de amonio en µg/mL (solo número):
+Usuario: 0 
+Asistente: ¿El cero es un resultado real? Sí/no.
+Usuario: sí 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: como ion por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: guardar datos 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+APROBADO: 07 continuar y cero real
+
+ESCENARIO: 08 Cero no confirmado no avanza ni elimina valores
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: nitrato residual 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 2 
+Asistente: Ingresa la medición 1 de 2 de nitrato residual en mg/mL (solo número):
+Usuario: 5 
+Asistente: Ingresa la medición 2 de 2 de nitrato residual en mg/mL (solo número):
+Usuario: 0 
+Asistente: ¿El cero es un resultado real? Sí/no.
+Usuario: no 
+Asistente: Ingresa la medición 2 de 2 de nitrato residual en mg/mL (solo número):
+Usuario: 6 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: como N por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+APROBADO: 08 cero rechazado
+
+ESCENARIO: 09 No medido y cancelación sin cambios
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: pigmentos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: no medido 
+Asistente: ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 3 | 2.5 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 3 | 2.6 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 3 de 3 | 2.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | no medido | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: no 
+Asistente: Continuamos donde estabas. Ingresa la respuesta pendiente o escribe cancelar.
+Usuario: cancelar 
+Asistente: ¿Confirmas descartar los cambios sin guardar? Sí/no.
+Usuario: sí 
+Asistente: Captura descartada. Los registros guardados se conservan.
+APROBADO: 09 no medido y cancelación
+
+ESCENARIO: 10 Ciclos distintos no se confunden; duplicado se bloquea
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 20/10/2026 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: microalgal 
+Asistente: Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?
+Usuario: A. maxima 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: FBR-01 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 2 
+Asistente: Tratamiento de este ciclo:
+Usuario: control 
+Asistente: Identificador de muestra (ejemplo M-01):
+Usuario: M-01 
+Asistente: Responsable de la captura:
+Usuario: Hugo 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: terminé 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 2
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: 740465d9-dd21-485f-bde5-bd6354143179. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 2
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 20/10/2026 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: microalgal 
+Asistente: Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?
+Usuario: A. maxima 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: FBR-01 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 2 
+Asistente: Tratamiento de este ciclo:
+Usuario: control 
+Asistente: Identificador de muestra (ejemplo M-01):
+Usuario: M-01 
+Asistente: Responsable de la captura:
+Usuario: Hugo 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: guardar datos 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 2
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Ya existe esa unidad, ciclo, fecha y muestra. Cancela este borrador y usa buscar para completarlo, o corrige el identificador de muestreo si es otra medición. No se sobrescribió nada.
+Usuario: cancelar 
+Asistente: ¿Confirmas descartar los cambios sin guardar? Sí/no.
+Usuario: sí 
+Asistente: Captura descartada. Los registros guardados se conservan.
+APROBADO: 10 identidad por ciclo
+
+ESCENARIO: 11 Muestras distintas en el mismo ciclo
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 20/10/2026 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: microalgal 
+Asistente: Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?
+Usuario: A. maxima 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: FBR-01 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 2 
+Asistente: Tratamiento de este ciclo:
+Usuario: control 
+Asistente: Identificador de muestra (ejemplo M-01):
+Usuario: M-02 
+Asistente: Responsable de la captura:
+Usuario: Hugo 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: fin de la captura 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 2
+
+**Tratamiento:** control
+
+**Muestra:** M-02
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: 23ef3a50-036d-4813-bc16-321ae50e1a51. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 2
+
+**Tratamiento:** control
+
+**Muestra:** M-02
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+2. Arthrospira maxima | ciclo 2 | muestra M-01 | 740465d9-dd21-485f-bde5-bd6354143179
+3. Arthrospira maxima | ciclo 2 | muestra M-02 | 23ef3a50-036d-4813-bc16-321ae50e1a51
+Selecciona el número de evaluación:
+Usuario: 3 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: cancelar 
+Asistente: ¿Confirmas descartar los cambios sin guardar? Sí/no.
+Usuario: sí 
+Asistente: Captura descartada. Los registros guardados se conservan.
+APROBADO: 11 identidad por muestra
+
+ESCENARIO: 12 Vegetal: conteo entero y nueve parámetros
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 20/10/2026 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: vegetal 
+Asistente: Por ahora trabajamos con brócoli, pero puedes ingresar otro cultivo. ¿Cuál es la especie?
+Usuario: brócoli 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: MAC-01 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 1 
+Asistente: Tratamiento de este ciclo:
+Usuario: control 
+Asistente: Identificador de muestra (ejemplo M-01):
+Usuario: M-01 
+Asistente: Responsable de la captura:
+Usuario: Hugo 
+Asistente: Escribe una variable para capturar o corregir su resultado: altura, número de hojas, longitud de raíz, peso fresco, peso seco, pigmentos, área foliar, diámetro del tallo, volumen radicular. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: número de hojas 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: conteo
+Usuario: conteo 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 2 
+Asistente: Ingresa la medición 1 de 2 de número de hojas en conteo (solo número):
+Usuario: 2.5 
+Asistente: El número de hojas debe ser entero.
+Usuario: 8 
+Asistente: Ingresa la medición 2 de 2 de número de hojas en conteo (solo número):
+Usuario: 9 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: sí 
+Asistente: Escribe una variable para capturar o corregir su resultado: altura, número de hojas, longitud de raíz, peso fresco, peso seco, pigmentos, área foliar, diámetro del tallo, volumen radicular. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: área foliar 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: cm², mm²
+Usuario: cm2 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 1 
+Asistente: Ingresa la medición 1 de 1 de área foliar en cm² (solo número):
+Usuario: 120 
+Asistente: Especifica en una respuesta: área de una hoja o total por planta.
+Usuario: total por planta 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Brócoli
+
+**Unidad:** MAC-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| altura | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| número de hojas | 1 de 2 | 8 | conteo | registrado | — | 2026-10-24 |
+| número de hojas | 2 de 2 | 9 | conteo | registrado | — | 2026-10-24 |
+| longitud de raíz | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso fresco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| área foliar | 1 de 1 | 120 | cm² | registrado | total por planta | 2026-10-24 |
+| diámetro del tallo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| volumen radicular | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: bb6ab73c-edcb-4285-82ed-880b3ff185a9. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Brócoli
+
+**Unidad:** MAC-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| altura | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| número de hojas | 1 de 2 | 8 | conteo | registrado | — | 2026-10-24 |
+| número de hojas | 2 de 2 | 9 | conteo | registrado | — | 2026-10-24 |
+| longitud de raíz | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso fresco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| área foliar | 1 de 1 | 120 | cm² | registrado | total por planta | 2026-10-24 |
+| diámetro del tallo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| volumen radicular | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+APROBADO: 12 vegetal
+
+ESCENARIO: 13 Fechas y ciclo inválidos
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 25/10/2026 
+Asistente: No se permiten fechas futuras.
+Usuario: 31/02/2026 
+Asistente: Fecha inválida. Usa DD/MM/AAAA.
+Usuario: 24/10/2026 
+Asistente: Esa fecha es hoy. Escribe hoy para asignarla automáticamente.
+Usuario: hoy 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: microalgal 
+Asistente: Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?
+Usuario: A. maxima 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: FBR-01 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 0 
+Asistente: El ciclo debe ser un entero mayor que cero.
+Usuario: guardar datos 
+Asistente: Completa los datos de identificación solicitados antes de cerrar la captura.
+Usuario: cancelar 
+Asistente: ¿Confirmas descartar los cambios sin guardar? Sí/no.
+Usuario: sí 
+Asistente: Captura descartada. Los registros guardados se conservan.
+APROBADO: 13 fechas e identificación
+
+ESCENARIO: 14 Corrección de serie conserva historial
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+2. Arthrospira maxima | ciclo 2 | muestra M-01 | 740465d9-dd21-485f-bde5-bd6354143179
+3. Arthrospira maxima | ciclo 2 | muestra M-02 | 23ef3a50-036d-4813-bc16-321ae50e1a51
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: proteína 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.
+Usuario: 1 
+Asistente: Ingresa la medición 1 de 1 de proteína en mg/mL (solo número):
+Usuario: 3 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+APROBADO: 14 historial
+
+ESCENARIO: 15 CSV y JSON conservan todas las repeticiones
+CSV importado. Los registros antiguos requieren definir su ciclo antes de guardar cambios.
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+2. Arthrospira maxima | ciclo 2 | muestra M-01 | 740465d9-dd21-485f-bde5-bd6354143179
+3. Arthrospira maxima | ciclo 2 | muestra M-02 | 23ef3a50-036d-4813-bc16-321ae50e1a51
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: resumen 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+Usuario: cancelar 
+Asistente: ¿Confirmas descartar los cambios sin guardar? Sí/no.
+Usuario: sí 
+Asistente: Captura descartada. Los registros guardados se conservan.
+APROBADO: 15 persistencia
+
+ESCENARIO: 16 Migración de respaldo anterior sin inventar ciclos
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo por definir | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: guardar datos 
+Asistente: Completa los datos de identificación solicitados antes de cerrar la captura.
+Usuario: corregir datos 
+Asistente: Campo: fecha_muestreo, unidad, tratamiento, ciclo, muestreo (muestra), responsable.
+Usuario: ciclo 
+Asistente: Nuevo valor (fecha: hoy o DD/MM/AAAA):
+Usuario: 3 
+Asistente: Campo actualizado en el borrador. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: guardar datos 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 3
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 1 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 1 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 1 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 1 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 1 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 3
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 1 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 1 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | 1 de 1 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 1 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 1 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+APROBADO: 16 migración
+
+ESCENARIO: 17 Cierre antes de declarar cantidad y continuación
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+2. Arthrospira maxima | ciclo 2 | muestra M-01 | 740465d9-dd21-485f-bde5-bd6354143179
+3. Arthrospira maxima | ciclo 2 | muestra M-02 | 23ef3a50-036d-4813-bc16-321ae50e1a51
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: pigmentos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L, mg/g biomasa seca
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.
+Usuario: terminé 
+Asistente: Análisis incompleto: pigmentos. Capturadas: 0; faltan: 0. También puede faltar contexto o fecha del análisis. Escribe continuar para retomarlo o pendiente para conservar lo capturado y pasar al cierre.
+Usuario: pendiente 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | Por definir | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+2. Arthrospira maxima | ciclo 2 | muestra M-01 | 740465d9-dd21-485f-bde5-bd6354143179
+3. Arthrospira maxima | ciclo 2 | muestra M-02 | 23ef3a50-036d-4813-bc16-321ae50e1a51
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: pigmentos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: continuar 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 1 
+Asistente: Ingresa la medición 1 de 1 de pigmentos en mg/mL (solo número):
+Usuario: 0.2 
+Asistente: Especifica en una respuesta: pigmento medido y medio de referencia (por ejemplo extracto); medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: clorofila a por mL de extracto 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | 1 de 1 | 0.2 | mg/mL | registrado | clorofila a por mL de extracto | 2026-10-24 |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 2 | 15 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| lípidos | 2 de 2 | 16 | mg/mL | registrado | m/m sobre biomasa seca | 2026-10-24 |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | 1 de 1 | 0.2 | mg/mL | registrado | clorofila a por mL de extracto | 2026-10-24 |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+APROBADO: 17 pendiente sin cantidad
+
+ESCENARIO: 18 CSV de una serie parcial conserva faltantes
+Usuario: buscar 
+Asistente: Fecha del muestreo que buscas (DD/MM/AAAA):
+Usuario: 20/10/2026 
+Asistente: Identificador de la unidad experimental:
+Usuario: FBR-01 
+Asistente: 1. Arthrospira maxima | ciclo 1 | muestra M-01 | de9e27eb-eff4-4739-80f2-3934f5ae32cb
+2. Arthrospira maxima | ciclo 2 | muestra M-01 | 740465d9-dd21-485f-bde5-bd6354143179
+3. Arthrospira maxima | ciclo 2 | muestra M-02 | 23ef3a50-036d-4813-bc16-321ae50e1a51
+Selecciona el número de evaluación:
+Usuario: 1 
+Asistente: Evaluación abierta. Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: lípidos 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero. No hay un intervalo bibliográfico comparable para esta unidad; no se convertirá desde biomasa seca.
+Usuario: 3 
+Asistente: Ingresa la medición 1 de 3 de lípidos en mg/mL (solo número):
+Usuario: 12 
+Asistente: Ingresa la medición 2 de 3 de lípidos en mg/mL (solo número):
+Usuario: guardar datos 
+Asistente: Análisis incompleto: lípidos. Capturadas: 1; faltan: 2. También puede faltar contexto o fecha del análisis. Escribe continuar para retomarlo o pendiente para conservar lo capturado y pasar al cierre.
+Usuario: pendiente 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 3 | 12 | mg/mL | pendiente de resultado | — | — |
+| lípidos | 2 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| lípidos | 3 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | 1 de 1 | 0.2 | mg/mL | registrado | clorofila a por mL de extracto | 2026-10-24 |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+Fecha de análisis pendiente: lípidos. La trazabilidad temporal de esos análisis está incompleta.
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: de9e27eb-eff4-4739-80f2-3934f5ae32cb. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Arthrospira maxima
+
+**Unidad:** FBR-01
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 1 | 3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | 1 de 3 | 12 | mg/mL | pendiente de resultado | — | — |
+| lípidos | 2 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| lípidos | 3 de 3 | Sin ingresar | mg/mL | pendiente de resultado | — | — |
+| carbohidratos | 1 de 3 | 4.1 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 2 de 3 | 4.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| carbohidratos | 3 de 3 | 4.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| pigmentos | 1 de 1 | 0.2 | mg/mL | registrado | clorofila a por mL de extracto | 2026-10-24 |
+| peso seco | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso seco | 2 de 2 | 1.4 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | 1 de 2 | 5 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| nitrato residual | 2 de 2 | 6 | mg/mL | registrado | como N por mL de cultivo | 2026-10-24 |
+| amonio | 1 de 2 | 1 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+| amonio | 2 de 2 | 0 | µg/mL | registrado | como ion por mL de cultivo | 2026-10-24 |
+
+Fecha de análisis pendiente: lípidos. La trazabilidad temporal de esos análisis está incompleta.
+APROBADO: 18 CSV parcial
+
+ESCENARIO: 19 Otra especie microalgal y recuperación JSON/CSV
+Usuario: nuevo 
+Asistente: ¿Las mediciones son de hoy o de una fecha anterior? Escribe hoy o DD/MM/AAAA.
+Usuario: 20/10/2026 
+Asistente: Tipo: microalgal o vegetal.
+Usuario: microalgal 
+Asistente: Por ahora trabajamos con Arthrospira maxima, pero puedes ingresar otra especie. ¿Cuál es la especie?
+Usuario: Chlorella vulgaris 
+Asistente: Identificador de unidad experimental (ejemplo FBR-01 o M-01):
+Usuario: FBR-99 
+Asistente: Ciclo del cultivo o ensayo (entero mayor que cero):
+Usuario: 1 
+Asistente: Tratamiento de este ciclo:
+Usuario: control 
+Asistente: Identificador de muestra (ejemplo M-01):
+Usuario: M-01 
+Asistente: Responsable de la captura:
+Usuario: Hugo 
+Asistente: Escribe una variable para capturar o corregir su resultado: proteína, lípidos, carbohidratos, pigmentos, peso seco, peso húmedo, nitrato residual, amonio. También: resumen, corregir datos, guardar o cancelar. También: corregir medicion o fecha analisis.
+Usuario: proteína 
+Asistente: Escribe continuar para completar un análisis pendiente, resultado para una nueva serie (reemplaza la anterior al guardar), pendiente o no medido.
+Usuario: resultado 
+Asistente: Unidad: µg/mL, mg/mL, %, mg/L, g/L
+Usuario: mg/mL 
+Asistente: ¿Cuántas mediciones técnicas ingresarás? Entero mayor que cero.
+Usuario: 2 
+Asistente: Ingresa la medición 1 de 2 de proteína en mg/mL (solo número):
+Usuario: 1.2 
+Asistente: Ingresa la medición 2 de 2 de proteína en mg/mL (solo número):
+Usuario: 1.3 
+Asistente: Especifica en una respuesta: medio de referencia: cultivo, suspensión o extracto; para nitrato/amonio indica si se expresa como ion o como N.
+Usuario: por mL de cultivo 
+Asistente: Fecha del análisis: DD/MM/AAAA, hoy o sin dato.
+Usuario: hoy 
+Asistente: Serie agregada al borrador. ¿Deseas ingresar resultados de otro parámetro de esta muestra? Sí/no.
+Usuario: no 
+Asistente: **Fecha de muestreo:** 2026-10-20
+
+**Especie:** Chlorella vulgaris
+
+**Unidad:** FBR-99
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 2 | 1.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+
+¿Confirmas guardar? Sí/no. Los campos sin resultado conservarán su estado.
+Usuario: sí 
+Asistente: Registro guardado: 63fa4a8c-895f-4327-85a9-fdbb51fffc59. Excel generado para descargar. Descarga el respaldo al terminar la sesión.
+
+**Fecha de muestreo:** 2026-10-20
+
+**Especie:** Chlorella vulgaris
+
+**Unidad:** FBR-99
+
+**Ciclo:** 1
+
+**Tratamiento:** control
+
+**Muestra:** M-01
+
+**Responsable:** Hugo
+
+| Parámetro | Medición técnica | Valor | Unidad | Estado | Contexto | Fecha de análisis |
+|---|---|---:|---|---|---|---|
+| proteína | 1 de 2 | 1.2 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| proteína | 2 de 2 | 1.3 | mg/mL | registrado | por mL de cultivo | 2026-10-24 |
+| lípidos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| carbohidratos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| pigmentos | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso seco | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| peso húmedo | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| nitrato residual | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+| amonio | Por definir | Sin ingresar | — | pendiente de resultado | — | — |
+APROBADO: 19 especie libre y persistencia
+
+ESCENARIO: 20 Excel: valores, repeticiones, faltantes y metadatos
+Usuario: descargar excel 
+Asistente: Excel generado con la tabla de la última evaluación guardada.
+APROBADO: 20 tabla Excel completa
+
+ESCENARIO: 21 Excel de serie parcial y cero numérico
+APROBADO: 21 Excel parcial y cero
+RESUMEN: 21/21 escenarios aprobados.
+{'aprobadas': 30, 'total': 30, 'python': '3.12.16', 'reloj_pruebas': '2026-11-08T12:00:00-06:00', 'entorno': 'Local; datos sintéticos; no Colab'}
+30/30 pruebas de rangos aprobadas (ejecución local).

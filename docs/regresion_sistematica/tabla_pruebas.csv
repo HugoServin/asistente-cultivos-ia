@@ -1,0 +1,31 @@
+﻿Caso,Escenario,Entrada,Resultado esperado,Resultado obtenido,Estado
+P01,Fecha futura,09/11/2026,Rechaza la entrada y mantiene la solicitud de fecha.,No se permiten fechas futuras.,APROBADO
+P02,Fecha inexistente,31/02/2026,Rechaza la entrada y mantiene la solicitud de fecha.,Fecha inválida. Usa DD/MM/AAAA.,APROBADO
+P03,Fecha actual manual,08/11/2026,Rechaza la entrada y mantiene la solicitud de fecha.,Esa fecha es hoy. Escribe hoy para asignarla automáticamente.,APROBADO
+P04,Fecha automática,nuevo; hoy,Asigna 2026-11-08 en Ciudad de México.,2026-11-08,APROBADO
+P05,Resultado Texto,dos,Rechaza sin avanzar la serie ni incorporar valor.,"Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",APROBADO
+P06,Resultado Negativo,-1,Rechaza sin avanzar la serie ni incorporar valor.,"Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",APROBADO
+P07,Resultado No finito,NaN,Rechaza sin avanzar la serie ni incorporar valor.,"Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",APROBADO
+P08,Resultado Unidad junto al número,2 mg/mL,Rechaza sin avanzar la serie ni incorporar valor.,"Ingresa un número no negativo, sin unidad ni separador de miles.; valores=[]",APROBADO
+P09,Coma decimal,"2,5",Acepta 2.5 y continúa con medición 2 de 3.,[2.5],APROBADO
+P10,Unidad incompatible,proteína; resultado; cm,Rechaza longitud como unidad de concentración.,"Unidad no válida. Opciones: µg/mL, mg/mL, %, mg/L, g/L",APROBADO
+P11,Cantidad inválida,0 mediciones,Exige entero positivo.,El número de mediciones debe ser un entero mayor que cero.,APROBADO
+P12,Identificación incompleta,nuevo; guardar datos,No guarda sin identificación.,Completa los datos de identificación solicitados antes de cerrar la captura.,APROBADO
+P13,Guardado incompleto,3; 2.5; terminé; pendiente; sí,Conserva un valor y dos posiciones pendientes.,Valores=[2.5]; esperadas=3; pendiente de resultado,APROBADO
+P14,Interrupción del proceso,Capturar 2.5; reiniciar; recuperar captura,Recupera el borrador desde la segunda medición.,Captura recuperada en el estado valor. Continúa con la respuesta pendiente o escribe resumen.; valores=[2.5],APROBADO
+P15,Conflicto de recuperación,Modificar base después del checkpoint; recuperar captura,Bloquea recuperación sobre base distinta.,El respaldo de registros cambió. No se recuperó el borrador para evitar conflictos.,APROBADO
+P16,Evaluación anterior,buscar; 01/11/2026; FBR-01; 1,Recupera identidad y serie original.,"Mismo ID; ciclo 2; muestra M-01; [2.5, 2.6, 2.4]",APROBADO
+P17,Corrección individual,Medición 2: 2.9; motivo; sí; guardar datos; sí,Solo cambia segundo valor y conserva IDs e historial.,"Valores=[2.5, 2.9, 2.4]; IDs conservados=True; motivo=Error de transcripción",APROBADO
+P18,Índice inexistente,Medición 4 de una serie de 3,Rechaza la posición.,Índice de medición inválido. Selecciona una posición existente.,APROBADO
+P19,Motivo obligatorio,Corrección 2; 2.9; motivo vacío,Solicita motivo antes de aplicar.,El motivo es obligatorio.,APROBADO
+P20,Corrección descartada,Confirmar corrección: no,Conserva todos los resultados.,"[2.5, 2.6, 2.4]",APROBADO
+P21,Fecha de análisis faltante,sin dato; guardar,Identifica trazabilidad temporal incompleta; no inventa fecha.,"Fecha vacía, marcada pendiente y advertencia visible.",APROBADO
+P22,Completar fecha del análisis,fecha analisis; proteína; 03/11/2026; guardar,Vincula fecha a la misma serie.,2026-11-03; informada,APROBADO
+P23,Trazabilidad,Exportar serie de tres,"Cada valor tiene ID y vínculo a muestra, ciclo, tratamiento, unidad y fecha.",3 IDs únicos; mismo análisis y muestra; FBR-01/ciclo 2/control/02-11-2026.,APROBADO
+P24,Máximo de protocolo,"4 mg/mL; regla sintética [1,3]",Bloquea según regla configurada.,"Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. El protocolo bloquea esta entrada.",APROBADO
+P25,Mínimo de protocolo,"0.5 mg/mL; regla sintética [1,3]",Bloquea según regla configurada.,"Valor fuera del intervalo configurado [1, 3] mg/mL. Fuente: PROTOCOLO SINTÉTICO DE PRUEBA; no usar en laboratorio; versión: test-1. El protocolo bloquea esta entrada.",APROBADO
+P26,Límites inclusivos,"1 y 3; regla sintética [1,3]",Acepta ambos extremos.,"[1.0, 3.0]",APROBADO
+P27,Alerta revisable,"4; conservar; regla sintética de advertencia [1,3]",Solicita decisión y conserva valor con alerta.,Valor 4 conservado con alerta y decisión explícita.,APROBADO
+P28,Sin máximo inventado,400 sin protocolo,Valida formato sin inventar límites biológicos.,400 aceptado sin máximo configurado; no certifica validez científica.,APROBADO
+P29,Unidad del protocolo,g/L cuando protocolo requiere mg/mL,Rechaza unidad sin convertirla implícitamente.,Unidad incompatible con el protocolo seleccionado. Usa mg/mL.,APROBADO
+P30,Excel trazable,Guardar y abrir Excel,Incluye tabla final y vínculos explícitos.,"Hoja Trazabilidad: IDs, estado de fecha y 10 filas.",APROBADO

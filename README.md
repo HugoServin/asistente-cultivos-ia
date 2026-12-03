@@ -1,10 +1,14 @@
-# Asistente de cultivos — proyecto final, primera versión
+# Asistente de cultivos — proyecto final
 
 Autor: Hugo Enrique Servín Hernández. Base: Avance_2H_Servin.ipynb entregado.
 
 ## Estado real
 
-Implementación local inicial. Repositorio: https://github.com/HugoServin/asistente-cultivos-ia. La aplicación todavía no está desplegada públicamente; la configuración de Streamlit Community Cloud y del servidor Flask está pendiente. Los modelos se reutilizan; no se han reentrenado. Las métricas del Avance 2 no son métricas de la aplicación web.
+Aplicación de demostración publicada y probada el 3 de diciembre de 2026: https://asistente-cultivos-hugoservin.streamlit.app/. Repositorio: https://github.com/HugoServin/asistente-cultivos-ia. Streamlit se comunica con Flask en GitHub Codespaces mediante Cloudflare Tunnel. Se verificaron el registro de muestra, inferencia visual real, confirmación, consulta y exportación. Evidencias y límites: [validación pública](docs/validacion_publica.md).
+
+**Disponibilidad temporal:** Flask y el túnel deben seguir activos. Codespaces puede suspenderse por inactividad; la URL de Streamlit se conserva, pero la inferencia no funciona mientras el origen está detenido. Al reiniciar el túnel, actualizar `API_URL` en Secrets. No se promete servicio continuo.
+
+Los modelos se reutilizan; no se han reentrenado. Las métricas del Avance 2 no son métricas de la aplicación web.
 
 ## Componentes
 
@@ -76,10 +80,10 @@ Todas las rutas salvo `/health` requieren `Authorization: Bearer <API_KEY>`. Las
 
 Errores: 400 entrada inválida; 401 acceso no autorizado; 409 precondición; 410 sesión inexistente; 413 tamaño; 422 imagen inválida; 500 error interno; 503 modelos o capacidad no disponibles. Una respuesta incluye `X-Request-ID` para correlación con el registro técnico. No reintentar automáticamente escrituras que terminaron en timeout: consultar estado antes.
 
-## Despliegue previsto
+## Despliegue de demostración
 
 1. Repositorio GitHub creado para el código. Mantener excluidos datos personales, claves y modelos grandes.
-2. Crear cuenta Streamlit Community Cloud y vincular el repositorio; archivo de entrada `app.py`.
+2. Streamlit Community Cloud vinculado al repositorio; archivo de entrada `app.py`, rama `main`, Python 3.12.
 3. Ejecutar Flask con el modelo en un equipo/entorno disponible y mantenerlo activo.
 4. Exponer el puerto local de Flask mediante Cloudflare Tunnel.
 5. Guardar `API_URL` (HTTPS del túnel) y `API_KEY` en Secrets de Streamlit.

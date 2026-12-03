@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-03",
+  "zona_horaria": "America/Mexico_City",
+  "url": "https://asistente-cultivos-hugoservin.streamlit.app/",
+  "commit_probado": "d2528c371b9ebb0f6e29cf5f12e6ba1e6bbb1975",
+  "metodo": "Interacción con la interfaz pública en navegador y revisión del ZIP descargado. Modelos SVM y ResNet50 reales.",
+  "integridad_zip_correcta": true,
+  "archivos_respaldo": [
+    "respaldo.json",
+    "resultados_2026-12-03_4d9f6b92-52b7-4d0f-9b23-21ce0ffde86a.xlsx",
+    "clasificaciones_visuales.xlsx",
+    "conversacion.jsonl",
+    "ids_cortos.json",
+    "clasificaciones_visuales.csv",
+    "registros_visuales.json",
+    "imagenes/236ab193-7052-41f4-a999-87484b0f7b08.png"
+  ],
+  "clasificaciones_confirmadas": 1,
+  "resultado_visual": {
+    "id": "236ab193-7052-41f4-a999-87484b0f7b08",
+    "muestra_id": "4d9f6b92-52b7-4d0f-9b23-21ce0ffde86a",
+    "especie": "jitomate",
+    "unidad_experimental": "WEB-01",
+    "ciclo": "1",
+    "muestra": "DEMO-WEB-01",
+    "tratamiento": "Control de prueba web",
+    "fecha_muestreo": "2026-12-03",
+    "fecha_clasificacion": "2026-12-03T01:49:43.594044-06:00",
+    "origen": "prediccion_modelo_no_diagnostico",
+    "imagen_sha256": "09bbf8d61a367280ae49d7c1a13c0e9afb257a7e6034de3dea49c1e70a58baf7",
+    "clase": "Tomato___healthy",
+    "categoria": "Hoja sana",
+    "puntuacion_softmax": 0.9999545812606812,
+    "probabilidades": {
+      "Hoja sana": 0.9999545812606812,
+      "Tizón temprano": 3.849576023640111e-05,
+      "Tizón tardío": 6.8808394644293e-06
+    },
+    "modelo_sha256": "6cc600d308165321f50cd98e8c96190521e6c5dae28dec646afc242e1e881f73",
+    "archivo_imagen": "imagenes/236ab193-7052-41f4-a999-87484b0f7b08.png"
+  },
+  "ids_cortos": {
+    "4d9f6b92-52b7-4d0f-9b23-21ce0ffde86a": "M0001"
+  }
+}

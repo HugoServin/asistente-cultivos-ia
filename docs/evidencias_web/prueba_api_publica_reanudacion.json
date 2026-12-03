@@ -1,0 +1,50 @@
+{
+  "fecha_utc": "2026-12-03T07:44:10.264769+00:00",
+  "url_base": "https://voip-scripts-alex-seats.trycloudflare.com",
+  "alcance": "Disponibilidad, autenticación y conversación básica; no evalúa clasificación visual ni interfaz.",
+  "correcto": true,
+  "pruebas": [
+    {
+      "prueba": "Modelos disponibles",
+      "http_esperado": 200,
+      "http_obtenido": 200,
+      "correcto": true,
+      "latencia_cliente_ms": 216.23
+    },
+    {
+      "prueba": "Rechazo sin clave",
+      "http_esperado": 401,
+      "http_obtenido": 401,
+      "correcto": true,
+      "latencia_cliente_ms": 162.12
+    },
+    {
+      "prueba": "Creación de sesión",
+      "http_esperado": 201,
+      "http_obtenido": 201,
+      "correcto": true,
+      "latencia_cliente_ms": 68.82
+    },
+    {
+      "prueba": "Consulta de estado",
+      "http_esperado": 200,
+      "http_obtenido": 200,
+      "correcto": true,
+      "latencia_cliente_ms": 79.46
+    },
+    {
+      "prueba": "Respuesta del chatbot",
+      "http_esperado": 200,
+      "http_obtenido": 200,
+      "correcto": true,
+      "latencia_cliente_ms": 99.25
+    },
+    {
+      "prueba": "Rechazo de mensaje vacío",
+      "http_esperado": 400,
+      "http_obtenido": 400,
+      "correcto": true,
+      "latencia_cliente_ms": 78.96
+    }
+  ]
+}

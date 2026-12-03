@@ -37,7 +37,11 @@ def call(method,path,**kwargs):
 
 def accept(data,user=None):
     if user: st.session_state.messages.append(('user',user))
-    st.session_state.messages.append(('assistant',data['respuesta']))
+    respuesta=data['respuesta'].replace(
+        'Escribe subir en el recuadro «Tú:» y presiona Enter para cargar la imagen y analizarla.',
+        'Selecciona la fotografía en el control de carga y pulsa «Analizar imagen».')
+    respuesta=respuesta.replace('recuadro «Tú:»','campo «Escribe tu respuesta o solicitud»')
+    st.session_state.messages.append(('assistant',respuesta))
     st.session_state.status=data['estado']
     st.session_state.prediction=data.get('prediccion')
     st.session_state.pop('backup',None)
@@ -96,8 +100,16 @@ with records:
         r=call('GET','/records')
         if r is not None:
             data=r.json()
-            st.write('Muestras');st.dataframe(data['muestras'])
-            st.write('Clasificaciones confirmadas');st.dataframe(data['clasificaciones'])
+            muestras=data['muestras']
+            st.write('Muestras')
+            st.dataframe([{campo:r.get(campo,'') for campo in
+                ['id_corto','especie','unidad','ciclo','tratamiento','muestreo','fecha_muestreo','responsable']}
+                for r in muestras],column_config={'id_corto':'ID','unidad':'Unidad','muestreo':'Muestra'})
+            ids={r['id']:r['id_corto'] for r in muestras}
+            st.write('Clasificaciones confirmadas')
+            st.dataframe([{'ID':ids.get(r['muestra_id'],''),**{campo:r.get(campo,'') for campo in
+                ['muestra','categoria','puntuacion_softmax','fecha_clasificacion']}}
+                for r in data['clasificaciones']])
     if st.button('Preparar respaldo'):
         r=call('GET','/export')
         if r is not None: st.session_state.backup=r.content

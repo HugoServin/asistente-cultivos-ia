@@ -63,15 +63,15 @@ El verificador rechaza redirecciones para evitar reenviar la clave a otro destin
 - Manejo visible de archivo inválido y servidor no disponible.
 - Capturas, URL, versiones, tiempos y resultados registrados.
 
-Abrir únicamente la portada de Streamlit no demuestra integración funcional. No se han completado todavía estas pruebas públicas.
+El 3 de diciembre se completó el recorrido público de captura, clasificación real, confirmación, consulta y exportación, además de la confirmación de intención y validaciones básicas. Ver [evidencias y casos pendientes](validacion_publica.md). No se han ejecutado todavía todos los escenarios de la lista anterior desde el navegador público.
 
-## Alojamiento del servidor pendiente de concretar
+## Alojamiento del servidor de demostración
 
-Colab sirvió para entrenamiento y experimentación. Su ejecución temporal no garantiza que una API siga disponible para la evaluación y sus restricciones deben revisarse antes de utilizarlo como servidor web. La elección de un entorno persistente para Flask sigue pendiente. No se ha contratado ningún servicio ni comprometido gasto.
+Colab sirvió para entrenamiento y experimentación. Flask se ejecuta ahora en un Codespace de dos núcleos, con presupuesto de gasto de $0. No se ha contratado un servicio de pago. La migración a un origen persistente para disponibilidad continua sigue pendiente.
 
-### Procedimiento preparado para una demostración en Codespaces
+### Procedimiento de la demostración en Codespaces
 
-1. Revisar el consumo incluido y el presupuesto de la cuenta antes de crear un entorno de dos núcleos sobre `main`. La creación sigue pendiente; estas instrucciones no son una evidencia de despliegue.
+1. Revisar el consumo incluido y el presupuesto de la cuenta antes de crear un entorno de dos núcleos sobre `main`. El entorno fue creado y utilizado; las pruebas y capturas se enlazan en el informe de validación.
 2. En su terminal, comprobar que se utiliza Python 3.12. Crear un entorno virtual e instalar las dependencias:
 
    ```bash
@@ -95,3 +95,22 @@ Fuentes técnicas:
 - https://developers.cloudflare.com/tunnel/downloads/
 - https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage
 - https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace
+
+## Reanudación de la instancia instalada
+
+En la terminal del Codespace, dentro de `/workspaces/asistente-cultivos-ia`, cargar la clave existente sin mostrarla y arrancar Flask:
+
+```bash
+set -a
+source .env
+set +a
+nohup .venv/bin/python scripts/iniciar_api.py > /tmp/cultivos-api.log 2>&1 &
+```
+
+Esperar a que termine la carga de los modelos y comprobar `/health`. En otra terminal iniciar el túnel existente:
+
+```bash
+/workspaces/cloudflared tunnel --url http://127.0.0.1:5000
+```
+
+Actualizar solo `API_URL` en Secrets de Streamlit con la nueva dirección. Mantener la misma `API_KEY`; nunca copiarla al chat, al repositorio ni al video. Verificar la API con el script y abrir una sesión nueva en la aplicación. No iniciar procesos duplicados si ya están activos.

@@ -31,7 +31,7 @@ class ClasificadorVisual:
                     puntuacion_softmax=float(p[i]),probabilidades={n:float(v) for n,v in zip(self.config['nombres'],p)},modelo_sha256=self.huella)
 
 class AsistenteMultimodal:
-    VERSION_DIALOGO='imagen-revision-3'
+    VERSION_DIALOGO='registro-persistente-4'
     def __init__(self,modelo_texto,visual,carpeta='datos_integrados',reloj=None):
         self.base=Asistente(carpeta,reloj=reloj)
         self.texto=modelo_texto;self.visual=visual
@@ -88,6 +88,14 @@ class AsistenteMultimodal:
             if self.muestra_id not in self.base.registros:return 'Selecciona una muestra guardada: escribe muestras y luego muestra ID.'
             self.esperando_imagen=True
             return 'Carga una fotografía de una hoja de jitomate con subir. La predicción todavía no se asociará al registro.'
+        if comando=='descargar excel':
+            if not self.base.registros and not self.registros_visuales:
+                return 'Todavía no hay registros guardados.'
+            from almacenamiento import excel_integral
+            ruta=self.carpeta/'cultivos_integral.xlsx'
+            ruta.write_bytes(excel_integral(self).getvalue())
+            self.base.excel_reciente=ruta
+            return 'Excel integral preparado: Microalgal, Vegetal y Análisis visual. Descárgalo en Mis registros.'
         if comando=='ayuda':
             return ('Opciones: nuevo, buscar, pendientes, cultivos, resumen, corregir datos, corregir medicion, '
               'fecha analisis, guardar datos, cancelar, recuperar captura, descargar excel y salir. '
@@ -119,7 +127,10 @@ class AsistenteMultimodal:
                         'Escribe subir en el recuadro «Tú:» y presiona Enter para cargar la imagen y analizarla.\n'
                         'Para seleccionar esta muestra en otra ocasión, copia y pega: muestra '+self.ids_cortos[rid])
                 else:
-                    respuesta+='\n\nPara seleccionar esta muestra, copia y pega la siguiente línea completa en el recuadro «Tú:» y presiona Enter:\nmuestra '+self.ids_cortos[rid]
+                    respuesta=('Registro guardado correctamente. ID de la muestra: '+self.ids_cortos[rid]+'.\n\n'
+                        'Puedes registrar otra muestra (nuevo), consultar registros (muestras), '
+                        'descargar excel o regresar al menú principal (menu principal).')
+                    self.muestra_id=None;self.esperando_imagen=False
         respuesta=self.mostrar_ids(respuesta)
         self.evento('respuesta',texto=respuesta)
         return respuesta
@@ -170,10 +181,15 @@ class AsistenteMultimodal:
             if n!='si':return 'Responde sí para ejecutar la solicitud interpretada o no para descartarla.'
             comando=self.pendiente;self.pendiente=None
             return self.ejecutar(comando)
+        if n in {'menu principal','menú principal','inicio'}:
+            if self.base.borrador:
+                return 'Guarda o cancela la captura abierta antes de volver al menú principal.'
+            self.base.estado='inicio';self.base.cerrado=False;self.muestra_id=None
+            return 'Menú principal: microalgal, vegetal o analizar imagen. Para registrar datos escribe nuevo.'
         if n=='muestras':
             self.actualizar_ids()
             if not self.base.registros:return 'Todavía no hay muestras guardadas. Escribe nuevo para comenzar.'
-            return '\n'.join(f"{self.ids_cortos[k]} | {r['especie']} | {r['unidad']} | muestra {r['muestreo']}\nCopia y pega en el recuadro «Tú:»: muestra {self.ids_cortos[k]}" for k,r in self.base.registros.items())
+            return '\n'.join(f"{self.ids_cortos[k]} | {r['tipo']} | {r['especie']} | {r['unidad']} | muestra {r['muestreo']}" for k,r in self.base.registros.items())
         if n.startswith('muestra '):return self.seleccionar_muestra(texto.split(maxsplit=1)[1])
         if n=='ayuda':return self.ejecutar('ayuda')
         if n in set(COMANDOS.values()):return self.ejecutar(n)

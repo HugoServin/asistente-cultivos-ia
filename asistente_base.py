@@ -620,7 +620,9 @@ class Asistente:
                     raise ValueError('No medido no puede contener una serie.')
                 if (m['unidad'] or m['valores']) and m['unidad'] not in FICHAS[r['tipo']]['variables'][variable]:
                     raise ValueError('Unidad incompatible.')
-        self.persistir(registros, datos['historial'])
+        # Leer la carpeta actual no reescribe registros experimentales existentes.
+        if Path(ruta).resolve() != self.archivo.resolve():
+            self.persistir(registros, datos['historial'])
         self.registros,self.historial = registros,datos['historial']
 
     def importar_csv(self, ruta):

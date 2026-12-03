@@ -1,5 +1,5 @@
 """API de demostración. Un proceso, sesiones aisladas y modelos compartidos."""
-import os, secrets, threading, time, uuid, logging, tempfile
+import os, secrets, threading, time, uuid, logging, tempfile, json, hashlib, re
 from pathlib import Path
 from functools import wraps
 from collections import Counter
@@ -7,6 +7,7 @@ from flask import Flask, request, jsonify, g, send_file
 from werkzeug.exceptions import HTTPException
 from PIL import Image, UnidentifiedImageError
 from agente import AgenteCultivos
+from almacenamiento import clave_valida, sesion_existente, marcar_sesion, excel_integral
 
 ROOT = Path(__file__).resolve().parent
 
@@ -59,14 +60,52 @@ def create_app(modelo_texto=None, modelo_visual=None, data_dir=None, api_key=Non
         app.logger.exception('Fallo request_id=%s', g.request_id)
         return jsonify(error='No se pudo completar la operación. Conserva el identificador y vuelve a consultar el estado antes de repetirla.', request_id=g.request_id), 500
 
+    def obtener_sesion(sid):
+        if not clave_valida(sid): return None
+        carpeta_sesion = carpeta/csid(sid)
+        with registry_lock:
+            if sid not in sessions:
+                if not sesion_existente(carpeta_sesion): return None
+                if ready_error: return None
+                sessions[sid] = {'bot': AgenteCultivos(modelo_texto, modelo_visual, carpeta_sesion),
+                                 'lock': threading.RLock()}
+            return sessions[sid]
+
     def with_session(fn):
         @wraps(fn)
         def wrapped(*args, **kwargs):
             sid = request.headers.get('X-Session-ID', '')
-            with registry_lock: entry = sessions.get(sid)
-            if entry is None: return jsonify(error='La sesión no existe o el servidor se reinició. Inicia una nueva sesión.'), 410
+            entry = obtener_sesion(sid)
+            if entry is None:
+                return jsonify(error='No se encontró esta sesión. Recupera tus registros con su clave o inicia una nueva.'), 410
             with entry['lock']:
-                return fn(entry['bot'], *args, **kwargs)
+                # Repetir una solicitud identificada no vuelve a ejecutar su escritura.
+                ident = request.headers.get('Idempotency-Key') if request.method == 'POST' else None
+                receipt = None
+                if ident:
+                    if not re.fullmatch(r'[A-Za-z0-9_-]{16,80}', ident):
+                        return jsonify(error='Identificador de operación inválido.'), 400
+                    payload = request.get_data() if request.path != '/images' else b''
+                    if request.path == '/images':
+                        file = request.files.get('imagen')
+                        if file:
+                            payload = file.read(); file.seek(0)
+                    fingerprint = hashlib.sha256(request.path.encode()+b'\0'+payload).hexdigest()
+                    receipt_dir = entry['bot'].carpeta/'operaciones'
+                    receipt_dir.mkdir(exist_ok=True)
+                    receipt = receipt_dir/(hashlib.sha256(ident.encode()).hexdigest()+'.json')
+                    if receipt.exists():
+                        previous = json.loads(receipt.read_text(encoding='utf-8'))
+                        if previous['huella'] != fingerprint:
+                            return jsonify(error='Esta operación ya se usó con otro contenido.'), 409
+                        return jsonify(previous['respuesta']), previous['estado']
+                response = app.make_response(fn(entry['bot'], *args, **kwargs))
+                if receipt is not None and response.status_code < 300:
+                    tmp = receipt.with_suffix('.tmp')
+                    tmp.write_text(json.dumps({'huella':fingerprint, 'respuesta':response.get_json(),
+                                              'estado':response.status_code}, ensure_ascii=False), encoding='utf-8')
+                    tmp.replace(receipt)
+                return response
         return wrapped
 
     def snapshot(bot, message=None):
@@ -87,8 +126,22 @@ def create_app(modelo_texto=None, modelo_visual=None, data_dir=None, api_key=Non
             if len(sessions) >= 100: return jsonify(error='Se alcanzó el límite de sesiones de esta demostración.'), 503
             sid = secrets.token_urlsafe(32)
             bot = AgenteCultivos(modelo_texto, modelo_visual, carpeta/csid(sid))
+            marcar_sesion(bot.carpeta)
             sessions[sid] = {'bot': bot, 'lock': threading.RLock()}
         return jsonify(session_id=sid, **snapshot(bot, bot.ejecutar('ayuda'))), 201
+
+    @app.post('/sessions/recover')
+    def recover_session():
+        if ready_error: return jsonify(error=ready_error), 503
+        payload = request.get_json(silent=True)
+        sid = payload.get('clave') if isinstance(payload, dict) else None
+        entry = obtener_sesion(sid)
+        if entry is None: return jsonify(error='Clave de recuperación no válida o registros no disponibles.'), 404
+        with entry['lock']:
+            bot = entry['bot']
+            message = ('Registros recuperados. Escribe muestras para consultarlos o nuevo para registrar otra muestra. '
+                       'Si había una captura sin guardar antes del reinicio, escribe recuperar captura.')
+            return jsonify(session_id=sid, **snapshot(bot, message))
 
     @app.get('/state')
     @with_session
@@ -133,15 +186,26 @@ def create_app(modelo_texto=None, modelo_visual=None, data_dir=None, api_key=Non
     def export(bot):
         import zipfile, io
         if not bot.base.registros: return jsonify(error='Todavía no hay registros guardados.'), 409
-        bot.base.exportar_excel()
-        if bot.registros_visuales: bot.exportar_visual()
+        integral = excel_integral(bot).getvalue()
         stream = io.BytesIO()
         with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as z:
+            z.writestr('cultivos_integral.xlsx', integral)
             for path in bot.carpeta.rglob('*'):
-                if path.is_file() and path.name != 'imagen_pendiente.png' and path.suffix != '.tmp':
+                if (path.is_file() and path.name not in {'imagen_pendiente.png','sesion.json','cultivos_integral.xlsx'}
+                        and 'operaciones' not in path.relative_to(bot.carpeta).parts and path.suffix != '.tmp'):
                     z.write(path,path.relative_to(bot.carpeta))
         stream.seek(0)
         return send_file(stream,mimetype='application/zip',as_attachment=True,download_name='respaldo_cultivos.zip')
+
+    @app.get('/export.xlsx')
+    @with_session
+    def export_excel(bot):
+        if not bot.base.registros and not bot.registros_visuales:
+            return jsonify(error='Todavía no hay registros guardados.'), 409
+        try: stream = excel_integral(bot)
+        except ValueError as error: return jsonify(error=str(error)), 422
+        return send_file(stream, mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                         as_attachment=True, download_name='cultivos_integral.xlsx')
 
     @app.get('/metrics')
     def metrics():

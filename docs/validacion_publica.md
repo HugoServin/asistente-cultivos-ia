@@ -31,16 +31,31 @@ La imagen de demostración procede de PlantVillage, clase `Tomato___healthy`, ar
 
 Se detectaron instrucciones de interfaz heredadas de Colab («recuadro Tú:») y columnas técnicas que anteponían el UUID al ID corto. La presentación web se ajustó para mencionar el control de carga y el campo real del chat, y mostrar primero el ID corto en las tablas. Los UUID se conservan en la API y el respaldo para trazabilidad. Las primeras capturas documentan la versión anterior al ajuste; no se alteraron artificialmente.
 
-## Alcance pendiente de validación pública
+## Segunda sesión de validación pública
 
-- Corrección completa de los datos después de la revisión.
-- Rechazo de una predicción visual y comprobación de que no se asocia.
-- Dos sesiones simultáneas sin mezcla de registros.
-- Archivo corrupto y límite de tamaño desde la interfaz pública.
-- Mensaje de desconexión ante interrupción controlada de la API y recuperación.
-- Pruebas de carga, concurrencia, latencias p50/p95 y consumo de memoria durante inferencia.
+El 3 de diciembre, a partir de las 11:09 h (America/Mexico_City), se probó la interfaz del commit `8d48cd516891d824b5020d68d6b4589e33fb7d02`. El workflow de API e interfaz terminó correctamente (ejecución 47062076330). Se añadieron estas verificaciones:
 
-Los tests automatizados locales y de GitHub Actions cubren parte de estos casos; no sustituyen la ejecución pública pendiente. El workflow del commit probado finalizó correctamente (ejecución 46993831569).
+| Caso | Resultado | Evidencia |
+|---|---|---|
+| Mensajes y tabla de la interfaz corregida | Se indica usar el control de carga; la tabla empieza con ID M0001 y muestra campos pertinentes | `evidencias_web/tabla_id_corto_corregida.jpg`, `evidencias_web/resultado_visual_actualizado.jpg` |
+| Corrección completa | «corregir» regresó a fecha y conservó el flujo visual; se guardaron unidad WEB-02-CORREGIDA, ciclo 2 y tratamiento Control corregido | `evidencias_web/respaldo_descarte_verificado.json` |
+| Archivo corrupto | Un texto con extensión .jpg produjo el mensaje de archivo inválido, sin romper la sesión | `evidencias_web/error_archivo_invalido.jpg` |
+| Recuperación tras archivo inválido | Se cargó una imagen válida, se ejecutó ResNet50 real y se solicitó confirmación | `evidencias_web/resultado_visual_actualizado.jpg` |
+| Descarte visual | «no» no guardó asociación ni imagen; la tabla de clasificaciones permaneció vacía y el ZIP tampoco contiene imagen ni archivos de clasificación | `evidencias_web/clasificacion_descartada_tabla.jpg`, `evidencias_web/respaldo_descarte_verificado.json` |
+| Dos sesiones | Una segunda pestaña creó una sesión sin muestras mientras la primera conservaba M0001 | `evidencias_web/segunda_sesion_vacia.jpg`, `evidencias_web/tabla_id_corto_corregida.jpg` |
+| Servidor detenido y recuperación manual | Se observó «No hay conexión con el servicio» antes de reactivar Flask y el túnel. Actualizar la conexión permitió crear una sesión y completar de nuevo el flujo | `evidencias_web/servidor_no_disponible.jpg`, `evidencias_web/prueba_api_recuperacion_2.json` |
+
+El error de desconexión se observó tras una pausa real; no se provocó una caída adicional para producir la captura. La recuperación no es automática: depende de iniciar el origen y actualizar la URL temporal en Secrets. Los datos confirmados en disco persisten, pero no se restablecen automáticamente las sesiones en memoria.
+
+El ZIP de la prueba de descarte contiene trazas del resultado propuesto porque el registro de auditoría conserva las operaciones; no contiene una clasificación confirmada. Esta distinción debe explicarse al evaluar privacidad y retención de datos. La respuesta registrada por el backend mantiene el texto heredado, mientras que Streamlit adapta su presentación a los controles web.
+
+## Alcance pendiente
+
+- Límite de tamaño desde la interfaz pública; la API tiene pruebas automatizadas de rechazo, pero falta la evidencia del navegador.
+- Pruebas de carga, concurrencia sostenida, latencias p50/p95 y consumo de memoria durante inferencia.
+- Recuperación automática y disponibilidad continua con un origen persistente.
+
+Los tests automatizados y las pruebas de dos sesiones no equivalen a una prueba de carga ni a una auditoría completa de seguridad.
 
 ## Implicaciones para la entrega
 

@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-12-03",
+  "zona_horaria": "America/Mexico_City",
+  "commit_interfaz": "8d48cd516891d824b5020d68d6b4589e33fb7d02",
+  "integridad_zip_correcta": true,
+  "archivos": [
+    "respaldo.json",
+    "resultados_2026-12-03_34ae2aa0-0b07-430e-862b-74c530088b75.xlsx",
+    "conversacion.jsonl",
+    "ids_cortos.json"
+  ],
+  "registros": 1,
+  "unidad_corregida": "WEB-02-CORREGIDA",
+  "ciclo_corregido": "2",
+  "tratamiento_corregido": "Control corregido",
+  "sin_imagen_asociada": true,
+  "sin_archivo_clasificaciones": true,
+  "eventos_descarte": [
+    {
+      "fecha": "2026-12-03T11:11:43.151466-06:00",
+      "tipo": "entrada_texto",
+      "texto": "no",
+      "estado_base": "inicio"
+    },
+    {
+      "fecha": "2026-12-03T11:11:43.151853-06:00",
+      "tipo": "respuesta",
+      "texto": "Predicción descartada; no se asoció a la muestra."
+    },
+    {
+      "fecha": "2026-12-03T11:11:43.151970-06:00",
+      "tipo": "decision_agente",
+      "regla": "confirmar_asociacion_visual",
+      "antes": {
+        "captura": "inicio",
+        "esperando_imagen": false,
+        "confirmacion_visual": true,
+        "confirmacion_intencion": false,
+        "muestra": "M0001",
+        "cerrado": false
+      },
+      "despues": {
+        "captura": "inicio",
+        "esperando_imagen": false,
+        "confirmacion_visual": false,
+        "confirmacion_intencion": false,
+        "muestra": "M0001",
+        "cerrado": false
+      }
+    }
+  ]
+}

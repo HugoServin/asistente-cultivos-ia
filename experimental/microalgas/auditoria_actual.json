@@ -1,0 +1,35 @@
+{
+  "valid": false,
+  "errors": [
+    "no_compatible: 0 grupos; se necesitan al menos 3 para una partición técnica",
+    "compatible_maxima: 0 grupos; se necesitan al menos 3 para una partición técnica",
+    "train: deben estar presentes ambas clases",
+    "validation: deben estar presentes ambas clases",
+    "test: deben estar presentes ambas clases",
+    "El manifiesto no contiene imágenes revisadas; entrenamiento bloqueado"
+  ],
+  "images": 0,
+  "groups_by_class": {
+    "no_compatible": 0,
+    "compatible_maxima": 0
+  },
+  "counts": {},
+  "split_counts": {
+    "train": {},
+    "validation": {},
+    "test": {}
+  },
+  "near_duplicate_pairs": [],
+  "warnings": [
+    "Tres grupos por clase es un mínimo técnico, no suficiencia científica.",
+    "La auditoría automática no certifica etiquetas, licencias ni independencia.",
+    "La comparación de similitud es una heurística; puede omitir recortes o marcar falsos pares."
+  ],
+  "checked_date_mexico": "2026-12-04",
+  "trained": false,
+  "deployment_ready": false,
+  "metrics": null,
+  "manifest_sha256": "2d3c6b4152fb5aea40de57f41a98ca799fd5b610e5ca4d537c3b3f4bb50870b5",
+  "base_commit": "5590623dc7b1cbc8fb3b1fcb9f708d1c94e09c11",
+  "production_tracked_files_unchanged": true
+}

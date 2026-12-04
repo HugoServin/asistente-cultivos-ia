@@ -1,0 +1,5 @@
+# Entorno independiente; no agregar a requirements.txt de Streamlit.
+tensorflow==2.21.0
+scikit-learn==1.8.0
+numpy>=1.26,<3
+pillow>=11,<13

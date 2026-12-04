@@ -1,0 +1,344 @@
+{
+  "antes": {
+    "fecha_utc": "2026-12-03T23:31:08.883008+00:00",
+    "fase": "antes",
+    "url": "https://len-responses-brussels-species.trycloudflare.com",
+    "correcto": true,
+    "datos": "sintéticos; sesión aislada",
+    "muestras": 2,
+    "clasificaciones_reales": 1,
+    "hojas_excel": [
+      "Microalgal",
+      "Vegetal",
+      "Análisis visual"
+    ],
+    "filas_por_hoja": {
+      "Microalgal": 9,
+      "Vegetal": 10,
+      "Análisis visual": 1
+    },
+    "sha256_excel": "85c7c2f8527dc6ac0a0d6381699801e5bb3113107a4619d0cc044ba52ad80cef",
+    "operaciones": [
+      {
+        "ruta": "/sessions",
+        "metodo": "POST",
+        "http": 201,
+        "latencia_ms": 351.51
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 103.17
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 109.57
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 124.3
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 108.93
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 94.89
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 92.14
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 118.94
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 97.47
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 115.49
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 108.4
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 126.19
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 100.71
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 112.35
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 113.32
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 118.96
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 97.74
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 146.25
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 116.71
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 149.35
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 107.12
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 91.28
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 98.81
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 106.27
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 104.61
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 90.7
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 97.52
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 106.84
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 91.48
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 103.86
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 138.76
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 109.4
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 119.02
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 121.73
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 103.63
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 93.02
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 110.69
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 96.85
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 135.57
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 110.0
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 93.42
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 111.2
+      },
+      {
+        "ruta": "/images",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 996.28
+      },
+      {
+        "ruta": "/chat",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 156.1
+      },
+      {
+        "ruta": "/records",
+        "metodo": "GET",
+        "http": 200,
+        "latencia_ms": 189.53
+      },
+      {
+        "ruta": "/export.xlsx",
+        "metodo": "GET",
+        "http": 200,
+        "latencia_ms": 196.08
+      }
+    ]
+  },
+  "despues": {
+    "fecha_utc": "2026-12-04T04:53:56.816808+00:00",
+    "fase": "despues",
+    "url": "https://nextel-islands-transmitted-velvet.trycloudflare.com",
+    "correcto": true,
+    "datos": "sintéticos; sesión aislada",
+    "muestras": 2,
+    "clasificaciones_reales": 1,
+    "hojas_excel": [
+      "Microalgal",
+      "Vegetal",
+      "Análisis visual"
+    ],
+    "filas_por_hoja": {
+      "Microalgal": 9,
+      "Vegetal": 10,
+      "Análisis visual": 1
+    },
+    "sha256_excel": "fca359a3149d229a590379617369710d015b698c4bb931504a070460a89716ac",
+    "operaciones": [
+      {
+        "ruta": "/sessions/recover",
+        "metodo": "POST",
+        "http": 200,
+        "latencia_ms": 281.12
+      },
+      {
+        "ruta": "/records",
+        "metodo": "GET",
+        "http": 200,
+        "latencia_ms": 212.52
+      },
+      {
+        "ruta": "/export.xlsx",
+        "metodo": "GET",
+        "http": 200,
+        "latencia_ms": 263.15
+      }
+    ]
+  },
+  "integridad_preexistentes": {
+    "archivos_verificados": 28,
+    "alterados": 0
+  }
+}

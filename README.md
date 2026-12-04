@@ -13,6 +13,7 @@ Los modelos se reutilizan; no se han reentrenado. Las métricas del Avance 2 no 
 ## Componentes
 
 - `app.py`: interfaz Streamlit, sin inferencia local.
+- `almacenamiento.py`: recuperación y exportación integral de tres hojas.
 - `api.py`, `wsgi.py`: API Flask, validación, sesiones, errores y métricas básicas.
 - `agente.py`: agente reactivo con estado, prioridades y registro explícito de decisiones.
 - `multimodal.py`: coordinación de modelos y confirmaciones heredada.
@@ -52,7 +53,7 @@ Terminal de la interfaz, con `API_URL=http://127.0.0.1:5000` y `API_KEY` configu
 streamlit run app.py
 ```
 
-No iniciar varios workers: esta versión conserva las sesiones activas en memoria. Los datos confirmados se escriben en carpetas separadas; reiniciar el proceso invalida las sesiones. Es una limitación pendiente de mejorar con almacenamiento persistente de sesiones y autenticación.
+Mantener un único worker: los bloqueos de escritura y el diálogo activo son locales al proceso. Los registros confirmados persisten en carpetas separadas de `DATA_DIR`; una clave de recuperación permite volver al mismo espacio desde otro navegador o después de reiniciar Flask. En Codespaces, conservar `DATA_DIR` bajo `/workspaces`. Eliminar el Codespace elimina su disco: conservar también el respaldo ZIP. La conversación y las predicciones no confirmadas no se restauran automáticamente.
 
 ## Pruebas
 
@@ -71,10 +72,12 @@ Todas las rutas salvo `/health` requieren `Authorization: Bearer <API_KEY>`. Las
 |---|---|---|---|
 | GET | /health | Sin credenciales | Disponibilidad de modelos; 200 o 503 |
 | POST | /sessions | Clave del servicio | Sesión nueva; 201 |
+| POST | /sessions/recover | JSON `{ "clave": "clave descargada" }` | Recuperar registros existentes |
 | GET | /state | Sesión | Estado del agente y predicción pendiente |
 | POST | /chat | JSON `{"texto":"nuevo"}` | Respuesta, estado y propuesta visual cuando existe |
 | POST | /images | Multipart, campo `imagen` | Clasificación pendiente de confirmación |
 | GET | /records | Sesión | Muestras y asociaciones confirmadas |
+| GET | /export.xlsx | Sesión | Excel: Microalgal, Vegetal y Análisis visual |
 | GET | /export | Sesión | ZIP de registros, Excel, imágenes confirmadas y trazabilidad |
 | GET | /metrics | Clave del servicio | Conteos HTTP y latencias de las últimas 1000 solicitudes |
 
@@ -103,3 +106,11 @@ El modelo visual siempre propone una de tres clases; no comprueba automáticamen
 - https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management
 - https://flask.palletsprojects.com/en/stable/patterns/fileuploads/
 - https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
+
+## Actualización de registros y recuperación
+
+Tras guardar una muestra microalgal o vegetal se muestra el ID y las opciones para continuar, sin solicitar fotografías. En la barra lateral, **Descargar clave de recuperación** permite conservar el acceso a los mismos registros; **Recuperar mis registros** abre ese espacio posteriormente. No publicar la clave en el video o las capturas. En **Mis registros → Preparar Excel → Descargar Excel** se obtiene el libro con todos los tipos de registro.
+
+La API admite `Idempotency-Key` en `/chat` e `/images`: repetir la misma operación identificada devuelve su respuesta sin ejecutarla nuevamente; reutilizar la clave con contenido distinto devuelve 409.
+
+Resultados y alcance: [mejoras verificadas](docs/mejoras_diciembre.md), [arquitectura](docs/arquitectura.md). El modelo de A. maxima y la selección automática entre dominios permanecen pendientes: [revisión de datos y limitaciones](docs/viabilidad_arthrospira.md). El clasificador de jitomate conserva su recorrido y pesos originales.

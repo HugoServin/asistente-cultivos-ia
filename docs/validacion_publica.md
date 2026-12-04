@@ -45,7 +45,7 @@ El 3 de diciembre, a partir de las 11:09 h (America/Mexico_City), se probó la i
 | Dos sesiones | Una segunda pestaña creó una sesión sin muestras mientras la primera conservaba M0001 | `evidencias_web/segunda_sesion_vacia.jpg`, `evidencias_web/tabla_id_corto_corregida.jpg` |
 | Servidor detenido y recuperación manual | Se observó «No hay conexión con el servicio» antes de reactivar Flask y el túnel. Actualizar la conexión permitió crear una sesión y completar de nuevo el flujo | `evidencias_web/servidor_no_disponible.jpg`, `evidencias_web/prueba_api_recuperacion_2.json` |
 
-El error de desconexión se observó tras una pausa real; no se provocó una caída adicional para producir la captura. La recuperación no es automática: depende de iniciar el origen y actualizar la URL temporal en Secrets. Los datos confirmados en disco persisten, pero no se restablecen automáticamente las sesiones en memoria.
+El error de desconexión se observó tras una pausa real; no se provocó una caída adicional para producir la captura. La recuperación no es automática: depende de iniciar el origen y actualizar la URL temporal en Secrets. En esa versión, los datos confirmados en disco persistían, pero no se restablecían las sesiones en memoria. Esta limitación fue atendida posteriormente mediante recuperación por clave; véase la actualización al final de este documento.
 
 El ZIP de la prueba de descarte contiene trazas del resultado propuesto porque el registro de auditoría conserva las operaciones; no contiene una clasificación confirmada. Esta distinción debe explicarse al evaluar privacidad y retención de datos. La respuesta registrada por el backend mantiene el texto heredado, mientras que Streamlit adapta su presentación a los controles web.
 
@@ -53,10 +53,14 @@ El ZIP de la prueba de descarte contiene trazas del resultado propuesto porque e
 
 - Límite de tamaño desde la interfaz pública; la API tiene pruebas automatizadas de rechazo, pero falta la evidencia del navegador.
 - Pruebas de carga, concurrencia sostenida, latencias p50/p95 y consumo de memoria durante inferencia.
-- Recuperación automática y disponibilidad continua con un origen persistente.
+- Disponibilidad continua con un origen persistente; la recuperación de registros por clave ya está verificada.
 
 Los tests automatizados y las pruebas de dos sesiones no equivalen a una prueba de carga ni a una auditoría completa de seguridad.
 
 ## Implicaciones para la entrega
 
 La aplicación integra NLP, visión y agente en un flujo funcional público. Su disponibilidad sigue dependiendo del Codespace y del túnel temporal. Para la demostración se debe iniciar y verificar el servicio, confirmar la conexión y descargar respaldos antes de detenerlo. Para acceso continuo y mayor escala se requiere alojamiento persistente, gestión externa de sesiones, autenticación de usuarios, cuotas y limpieza programada. El video, el informe técnico final y las pruebas pendientes siguen siendo entregables separados.
+
+## Actualización posterior: registros persistentes y Excel integral
+
+Se incorporaron la recuperación mediante clave, la finalización sin fotografías de las capturas experimentales y el Excel de tres hojas. Se verificaron por URL pública el guardado microalgal/vegetal, una inferencia real, recuperación después de una interrupción de varias horas, conservación de 28 archivos anteriores y descarga desde la interfaz. Los resultados detallados, pruebas y limitaciones se documentan en [mejoras_diciembre.md](mejoras_diciembre.md). Las capturas anteriores se mantienen como evidencia histórica; no representan por sí solas la interfaz actual.

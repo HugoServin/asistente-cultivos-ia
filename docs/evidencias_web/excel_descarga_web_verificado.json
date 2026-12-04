@@ -1,0 +1,30 @@
+{
+  "origen": "Descarga mediante botón de Streamlit público, sesión de prueba recuperada",
+  "correcto": true,
+  "hojas": [
+    "Microalgal",
+    "Vegetal",
+    "Análisis visual"
+  ],
+  "filas": {
+    "Microalgal": 9,
+    "Vegetal": 10,
+    "Análisis visual": 1
+  },
+  "muestras_unicas": {
+    "Microalgal": 1,
+    "Vegetal": 1,
+    "Análisis visual": 1
+  },
+  "proteina_mg_ml": [
+    1.2,
+    1.4
+  ],
+  "altura_cm": [
+    10,
+    12
+  ],
+  "sin_formulas": true,
+  "sha256": "cde632dcf3d2caa1bf469f28f05154ff908d4f184bc51095c0713402c14c2326",
+  "clave_descargada_y_recuperacion_ui_verificadas": true
+}

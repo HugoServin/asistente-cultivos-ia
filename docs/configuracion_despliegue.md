@@ -84,7 +84,7 @@ Colab sirvió para entrenamiento y experimentación. Flask se ejecuta ahora en u
 4. Generar una clave aleatoria, definirla en `API_KEY` y conservarla fuera del repositorio. Configurar esa misma clave en Secrets de Streamlit. No incluirla en capturas, video, historial compartido ni documento.
 5. Arrancar Flask con el lanzador y verificarlo desde una segunda terminal. Instalar `cloudflared` desde la distribución oficial y ejecutar el comando del apartado anterior en otra terminal.
 6. Configurar `API_URL` con la dirección real del túnel y desplegar Streamlit. Realizar los escenarios completos de aceptación desde la URL pública.
-7. Al terminar las pruebas, detener el Codespace para conservar los recursos incluidos. Reiniciarlo exige volver a iniciar los procesos; si cambia la URL del túnel, actualizar `API_URL`. Las sesiones activas se pierden al reiniciar Flask; descargar los registros antes.
+7. Al terminar las pruebas, detener el Codespace para conservar los recursos incluidos. Reiniciarlo exige volver a iniciar los procesos; si cambia la URL del túnel, actualizar `API_URL`. Los registros confirmados se recuperan con la clave descargable tras reiniciar Flask. Conservar también el ZIP frente a eliminación del Codespace; la conversación y las propuestas visuales no confirmadas no se restauran.
 
 Codespaces es un entorno temporal de desarrollo. La documentación de GitHub indica un tiempo de inactividad predeterminado de 30 minutos y una duración máxima de 12 horas por ejecución. Esta opción sirve para una demostración acompañada y requiere planificar su disponibilidad durante la evaluación. Para acceso continuo se necesita migrar el origen a un alojamiento persistente; el frontend de Streamlit por sí solo no resuelve esa dependencia.
 
@@ -114,3 +114,9 @@ Esperar a que termine la carga de los modelos y comprobar `/health`. En otra ter
 ```
 
 Actualizar solo `API_URL` en Secrets de Streamlit con la nueva dirección. Mantener la misma `API_KEY`; nunca copiarla al chat, al repositorio ni al video. Verificar la API con el script y abrir una sesión nueva en la aplicación. No iniciar procesos duplicados si ya están activos.
+
+## Verificación de persistencia incorporada
+
+El script `scripts/verificar_mejoras.py` crea una sesión sintética aislada en su fase `antes` y la recupera en `despues`. El archivo indicado por `--estado` contiene la clave de esa sesión y debe permanecer fuera del repositorio, con permisos privados. Los reportes públicos excluyen esa clave. El servidor requiere las variables existentes `API_URL` y `API_KEY`; no se incluyen en comandos de ejemplo ni evidencias.
+
+Antes de actualizar, respaldar `datos_web` fuera del repositorio. Mantener el mismo `DATA_DIR`; no borrar, mover ni fusionar carpetas de sesiones. Esta actualización conserva el formato de datos anterior. Las verificaciones reales de reinicio, integridad y Excel están en [mejoras_diciembre.md](mejoras_diciembre.md).

@@ -1,5 +1,7 @@
 # Validación local inicial
 
+**Registro histórico de validación inicial.** Los resultados de la actualización se encuentran en [mejoras_diciembre.md](mejoras_diciembre.md); la validación pública está en [validacion_publica.md](validacion_publica.md).
+
 Se aprobaron 16 pruebas de API y una prueba básica de interfaz con Streamlit AppTest. La API empleó el SVM real y un doble visual para aislar reglas. Se comprobaron entradas inválidas, autorización, sesión inexistente, aislamiento entre dos sesiones, revisión/corrección de identificación, confirmación y descarte visual, archivo corrupto, tamaño máximo y exportación.
 
 Además, se reejecutaron 21 escenarios originales, 30 pruebas sistemáticas y 30 de rangos, todos aprobados. Los relojes controlados y los datos sintéticos de estas pruebas no representan sesiones reales de usuarios.

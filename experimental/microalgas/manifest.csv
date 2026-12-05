@@ -1,1 +1,1 @@
-image_id,path,label,original_taxon,accepted_taxon,taxonomy_evidence,strain_id,culture_id,acquisition_id,group_id,source_id,source_url,author,license,license_evidence,rights_reviewed,taxonomy_reviewed,image_reviewed,split,sha256,notes
+image_id,path,label,original_taxon,accepted_taxon,taxonomy_evidence,strain_id,culture_id,acquisition_id,group_id,source_id,source_url,author,license,license_evidence,rights_reviewed,taxonomy_reviewed,image_reviewed,split,sha256,notes,provenance_kind,source_ref

@@ -29,7 +29,7 @@
   "trained": false,
   "deployment_ready": false,
   "metrics": null,
-  "manifest_sha256": "2d3c6b4152fb5aea40de57f41a98ca799fd5b610e5ca4d537c3b3f4bb50870b5",
+  "manifest_sha256": "c17fd42959fd9eb4911f325700b08aa71d7b365a2e2891bbb066a8ec24d4883c",
   "base_commit": "5590623dc7b1cbc8fb3b1fcb9f708d1c94e09c11",
   "production_tracked_files_unchanged": true
 }

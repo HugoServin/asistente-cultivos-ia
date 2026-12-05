@@ -1,18 +1,20 @@
 # Clasificador experimental de microalgas
 
-Estado al 4 de diciembre de 2026: código de preparación y entrenamiento creado. **Sin modelo entrenado, sin métricas de clasificación y sin conexión con la aplicación pública.** Tras la búsqueda pública, el usuario informó que dispone de algunas imágenes propias: están pendientes de recepción y revisión.
+Estado al 4 de diciembre de 2026 (Ciudad de México): código experimental de preparación y entrenamiento. **Sin modelo entrenado, sin métricas de clasificación y sin conexión con la aplicación pública.** Este directorio contiene código, pruebas y documentación general; los conjuntos privados y sus auditorías se mantienen fuera del repositorio.
 
 ## Alcance
 
-Se conserva el objetivo de compatibilidad morfológica preliminar con *Arthrospira maxima* / *Limnospira maxima*. No se ha autorizado cambiarlo por identificación exclusiva de *platensis* ni se reclasifican imágenes por semejanza visual. La identificación molecular de la cepa de origen respalda la etiqueta; una fotografía por sí sola no confirma la especie.
+Se conserva el objetivo de compatibilidad morfológica preliminar con *Arthrospira maxima* / *Limnospira maxima*. No se ha autorizado cambiarlo por identificación exclusiva de *platensis* ni se reclasifican imágenes por semejanza visual. Debe registrarse la base de identificación del cultivo: la declaración del responsable y una identificación molecular independiente son niveles de evidencia distintos. Una fotografía por sí sola no confirma la especie.
 
 La rama `experimental-microalgas` parte de `5590623dc7b1cbc8fb3b1fcb9f708d1c94e09c11`. Los archivos de producción, el modelo ResNet50 de jitomate, el SVM del chatbot y los registros permanecen intactos. Este directorio no se importa desde Streamlit, Flask ni el agente.
 
 ## Datos necesarios
 
-El manifiesto `manifest.csv` está vacío intencionalmente. Solo se incorporarán imágenes originales revisadas, con licencia y procedencia verificadas. No se llenará con imágenes simuladas, figuras repetidas o etiquetas inferidas del nombre de un archivo.
+El manifiesto público `manifest.csv` es una plantilla vacía. Solo se entrenará con imágenes originales revisadas, con permiso y procedencia documentados. No se llenará el conjunto con imágenes simuladas, figuras repetidas o etiquetas inferidas del nombre de un archivo. Los manifiestos privados, fotografías y evidencias privadas no se publican con el código.
 
-El validador actual se preparó para fuentes públicas. Antes de incorporar fotografías propias se adaptará para registrar procedencia y autorización de uso de laboratorio con referencias privadas, sin exigir que se publiquen ni que tengan licencia abierta. Recibir imágenes para este experimento no equivale a autorización para publicarlas en GitHub.
+El validador admite dos procedencias. `provenance_kind=public` (valor predeterminado para manifiestos anteriores) exige `source_url` y referencias HTTP(S), además de la revisión de licencia. `provenance_kind=owner` admite `source_url` vacío y utiliza `source_ref`, `taxonomy_evidence` y `license_evidence` con referencias locales como `private:evidencia/declaracion.json`. Esos archivos deben existir, contener datos y quedar dentro de la raíz privada del conjunto. El código `PRIVATE-PROJECT-USE` registra el permiso limitado al experimento solicitado; **no es una licencia abierta ni autoriza redistribución**. Las tres confirmaciones de revisión siguen siendo obligatorias. La existencia de una referencia no certifica su contenido. Recibir imágenes para este experimento no equivale a autorización para publicarlas en GitHub.
+
+Regla general ante procedencia incompleta: una colección sin correspondencia verificable entre imagen y cultivo debe mantenerse en un único grupo conservador. No se inventan grupos según color de fondo, semejanza, fecha EXIF o número de archivo. Un grupo no puede repartirse entre entrenamiento, validación y prueba. Los aumentos artificiales, recortes o rotaciones no sustituyen grupos independientes. El clasificador y el selector automático solo podrán integrarse después de una evaluación con datos trazables.
 
 Cada fila identifica una imagen y conserva su etiqueta original, identificación aceptada, respaldo taxonómico, licencia, autor y fuente. `group_id` es el identificador global de independencia: todas las imágenes, recortes y fotogramas del mismo cultivo o adquisición relacionada deben compartirlo, incluso si aparecen en repositorios diferentes. `source_id` indica la colección; `culture_id` y `acquisition_id` conservan la trazabilidad dentro de ella. Si se desconocen esos datos, se agrupa conservadoramente toda la colección o se excluye.
 
@@ -35,7 +37,7 @@ La revisión anterior de otras fuentes está en [viabilidad_arthrospira.md](../.
 
 - `dataset.py`: revisa metadatos, confirmaciones de revisión, archivos, SHA-256, duplicados exactos y por píxeles, similitud visual y separación de cultivos. Bloquea platensis como positivo de maxima. La detección por dHash es una heurística, no prueba de independencia; requiere revisión visual y puede marcar falsos pares.
 - `train.py`: programa un experimento EfficientNetB0 con pesos ImageNet congelados, aumento solo durante entrenamiento y selección del checkpoint por pérdida de validación. La prueba se evalúa al final con umbral binario fijo de 0.5. Prepara accuracy, precision, recall, F1 y matriz de confusión, además de predicciones individuales.
-- `manifest.csv`: plantilla real vacía, pendiente de imágenes aceptadas. `strain_id` puede quedar vacío para nombres directos con respaldo de identidad suficiente; es obligatorio para la revisión de sinónimos heterotípicos. Todas las afirmaciones de revisión deben sustentarse en las referencias del manifiesto.
+- `manifest.csv`: plantilla pública vacía; admite las columnas opcionales `provenance_kind` y `source_ref` para manifiestos privados. `strain_id` puede quedar vacío para nombres directos con respaldo de identidad suficiente; es obligatorio para la revisión de sinónimos heterotípicos. Todas las afirmaciones de revisión deben sustentarse en las referencias del manifiesto.
 - `test_dataset.py`: pruebas de integridad y cálculo; genera imágenes de ruido únicamente en directorios temporales. No entrena redes ni produce evidencia biológica.
 
 Ejecutar desde la raíz del repositorio, en un entorno separado del servidor Flask:
@@ -57,7 +59,7 @@ Las licencias CC admitidas en el código son una lista operativa para este proye
 
 ## Validación realizada
 
-Las pruebas de preparación se ejecutaron con Python 3.12 y el entorno existente de pruebas, sin TensorFlow. Se comprobó el bloqueo ante manifiesto vacío antes de importar TensorFlow, los grupos, duplicados, etiquetas, licencias, preprocesamiento y las fórmulas de métricas. Resultado y duración exactos en `pruebas_preparacion.xml`.
+Las 27 pruebas de preparación se ejecutaron con Python 3.12 y el entorno existente de pruebas, sin TensorFlow. Se comprobó el bloqueo ante manifiesto vacío antes de importar TensorFlow, los grupos, duplicados, etiquetas, licencias, preprocesamiento y las fórmulas de métricas. También se comprobaron las referencias privadas, el rechazo de rutas fuera de la raíz y la conservación de una colección sin trazabilidad como un solo grupo. Resultado y duración exactos en `pruebas_preparacion.xml`.
 
 La construcción y entrenamiento de EfficientNet con datos reales **no se han ejecutado**. No presentar las pruebas unitarias como accuracy ni afirmar que el clasificador reconoce microalgas. No se instalaron dependencias nuevas en la aplicación desplegada.
 

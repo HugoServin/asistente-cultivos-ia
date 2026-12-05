@@ -157,3 +157,55 @@ def test_missing_columns_are_rejected(tmp_path):
     path.write_text("image_id,path\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Columnas faltantes"):
         load_manifest(path)
+
+
+def owner_rows(rows, root):
+    """Referencia ficticia para probar el validador, no una autorización real."""
+    (root / "evidence.json").write_text('{"test_fixture_only": true}', encoding="utf-8")
+    for row in rows:
+        row.update(provenance_kind="owner", source_ref="private:evidence.json",
+                   source_url="", taxonomy_evidence="private:evidence.json",
+                   license_evidence="private:evidence.json", license="PRIVATE-PROJECT-USE")
+    return rows
+
+
+def test_private_provenance_does_not_require_publication(corpus):
+    rows, root = corpus
+    rows = owner_rows(rows, root)
+    assert audit(rows, root)["valid"]
+    assert all(not row["source_url"] for row in rows)
+
+
+def test_public_manifest_with_empty_optional_columns(corpus):
+    rows, root = corpus
+    for row in rows:
+        row.update(provenance_kind="", source_ref="")
+    assert audit(rows, root)["valid"]
+
+
+@pytest.mark.parametrize("field,value,message", [
+    ("source_ref", "private:missing.json", "inexistente"),
+    ("taxonomy_evidence", "private:../outside.json", "fuera"),
+    ("license_evidence", "", "license_evidence"),
+    ("license", "CC0-1.0", "permiso PRIVATE"),
+    ("provenance_kind", "unreviewed", "provenance_kind"),
+])
+def test_private_provenance_still_requires_evidence(corpus, field, value, message):
+    rows, root = corpus
+    rows = owner_rows(rows, root)
+    rows[-1][field] = value
+    report = audit(rows, root)
+    assert not report["valid"]
+    assert any(message in error for error in report["errors"])
+
+
+def test_unknown_cultures_are_one_group_not_independent_images(corpus):
+    rows, root = corpus
+    rows = owner_rows([r for r in rows if r["label"] == "compatible_maxima"], root)
+    for row in rows:
+        row.update(group_id="unresolved_collection", culture_id="unknown_multiple",
+                   acquisition_id="unknown")
+    report = audit(rows, root)
+    assert not report["valid"]
+    assert report["groups_by_class"]["compatible_maxima"] == 1
+    assert report["groups_by_class"]["no_compatible"] == 0

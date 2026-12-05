@@ -25,6 +25,25 @@ LICENSES = {"CC0-1.0", "PDM-1.0", "CC-BY-4.0", "CC-BY-SA-4.0",
 DIRECT_NAMES = {"arthrospira maxima", "limnospira maxima", "spirulina maxima"}
 REVIEW_NAMES = {"limnospira fusiformis", "arthrospira fusiformis",
                 "spirulina fusiformis", "limnospira indica", "arthrospira indica"}
+PRIVATE_PERMISSION = "PRIVATE-PROJECT-USE"
+
+
+def evidence_problem(reference: str, root: Path, allow_private: bool) -> str | None:
+    """Comprueba trazabilidad local; no certifica el contenido de la evidencia."""
+    if reference.startswith("private:"):
+        if not allow_private:
+            return "una fuente pública requiere referencia pública HTTP(S)"
+        relative = Path(reference.removeprefix("private:"))
+        path = (root / relative).resolve()
+        if relative.is_absolute() or not path.is_relative_to(root.resolve()):
+            return "referencia privada fuera del directorio de datos"
+        if not path.is_file() or not 0 < path.stat().st_size <= 2 * 1024 * 1024:
+            return "referencia privada inexistente, vacía o mayor de 2 MiB"
+        return None
+    parsed = urlparse(reference)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return "requiere referencia HTTP(S) o privada documentada según procedencia"
+    return None
 
 
 def digest(path: Path) -> str:
@@ -75,16 +94,24 @@ def audit(rows: list[dict], root: Path, require_splits: bool = False) -> dict:
     origins = defaultdict(set)
     for rownum, row in enumerate(rows, 2):
         rid = row.get("image_id", f"fila {rownum}")
-        problems = [f"falta {key}" for key in REQUIRED if not row.get(key)]
+        provenance = row.get("provenance_kind") or "public"
+        owner_source = provenance == "owner"
+        required = REQUIRED - {"source_url"} if owner_source else REQUIRED
+        problems = [f"falta {key}" for key in required if not row.get(key)]
+        if provenance not in {"public", "owner"}:
+            problems.append("provenance_kind debe ser public u owner")
         for key in ("rights_reviewed", "taxonomy_reviewed", "image_reviewed"):
             if row.get(key) != "yes":
                 problems.append(f"{key} debe ser yes tras revisión documentada")
-        if row.get("license") not in LICENSES:
+        if owner_source and row.get("license") != PRIVATE_PERMISSION:
+            problems.append("fuente propia requiere permiso PRIVATE-PROJECT-USE documentado")
+        elif not owner_source and row.get("license") not in LICENSES:
             problems.append("licencia pendiente o no admitida para este flujo")
-        for key in ("source_url", "taxonomy_evidence", "license_evidence"):
-            parsed = urlparse(row.get(key, ""))
-            if parsed.scheme not in {"http", "https"} or not parsed.netloc:
-                problems.append(f"{key} requiere una referencia pública HTTP(S)")
+        source_key = "source_ref" if owner_source else "source_url"
+        for key in (source_key, "taxonomy_evidence", "license_evidence"):
+            problem = evidence_problem(row.get(key, ""), root, owner_source)
+            if problem:
+                problems.append(f"{key}: {problem}")
         label = row.get("label")
         original = row.get("original_taxon", "").casefold()
         accepted = row.get("accepted_taxon", "").casefold()
